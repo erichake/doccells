@@ -291,7 +291,7 @@ Après `load`, il est résolu à nouveau par nom de feuille.
 
 | `event`        | Quand                                                                                                                    | Données                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| `ready`        | DocCells peut recevoir des requêtes (classeur vide ouvert)                                                                | `{ version }` (date du build)                     |
+| `ready`        | DocCells peut recevoir des requêtes (classeur vide ouvert)                                                                | `{ version }` (date et heure du build, AAAAMMJJ.HHMM) |
 | `values`       | des cellules d'un abonnement ont changé de valeur                                                                         | `{ subscription, ref, values, source, error? }`   |
 | `change`       | l'utilisateur a modifié le contenu du classeur (saisie, collage, mise en forme, annulation, feuille ajoutée…)              | —                                                 |
 | `sheetRenamed` | l'utilisateur a renommé une feuille                                                                                       | `{ id, oldName, newName }`                        |

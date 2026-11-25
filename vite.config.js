@@ -14,9 +14,14 @@ import {
 
 const padDatePart = (value) => String(value).padStart(2, "0");
 
+// Version affichée (écran de démarrage, À propos) : date et heure locales du
+// build, AAAAMMJJ.HHMM, comme DocGeo.
 const getBuildDate = () => {
   const now = new Date();
-  return `${now.getFullYear()}${padDatePart(now.getMonth() + 1)}${padDatePart(now.getDate())}`;
+  return (
+    `${now.getFullYear()}${padDatePart(now.getMonth() + 1)}${padDatePart(now.getDate())}` +
+    `.${padDatePart(now.getHours())}${padDatePart(now.getMinutes())}`
+  );
 };
 
 // Port du serveur PHP local démarré par `scripts/dev.sh` (npm run dev),
