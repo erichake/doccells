@@ -1,4 +1,11 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { flushSync } from "react-dom";
 import { Workbook } from "@fortune-sheet/react";
 import { update as formatNumber } from "@fortune-sheet/core";
@@ -101,6 +108,19 @@ import {
   readWorkbookArchive,
   writeWorkbookArchive,
 } from "./features/archive/workbookArchive.js";
+import {
+  DCLS_MIME_TYPE,
+  isDclsFile,
+  readDclsFile,
+  writeDclsFile,
+} from "./features/archive/dclsFile.js";
+import {
+  canInstallApp,
+  installApp,
+  isLaunchedWithFile,
+  listenToLaunchedFiles,
+  subscribeToInstallOffer,
+} from "./features/pwa/installedApp.js";
 import { afterFrameOrTask, createRedrawScheduler } from "./features/embed/visibility.js";
 // Barres dans la page hôte (EMBED.md, section 14).
 import {
@@ -114,8 +134,11 @@ import { startCellPicker } from "./features/embed/cellPicker.js";
 import { startHostNameInsertion } from "./features/embed/hostNameInsertion.js";
 import {
   AUTOSAVE_DEBOUNCE_MS,
+  adoptRecoverySnapshot,
   deleteRecoverySnapshot,
+  discardRecoverySnapshot,
   getRecoverySnapshot,
+  holdRecoveryLock,
   saveRecoverySnapshot,
 } from "./features/autosave/indexedDbAutosave.js";
 
@@ -248,6 +271,32 @@ const isTopLevelWindow = () => {
     return false;
   }
 };
+
+const XLSX_MIME_TYPE =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+// Types de fichiers des sélecteurs du navigateur.
+const DCLS_FILE_TYPE = {
+  description: standaloneMenuTexts.items.dclsFile,
+  accept: { [DCLS_MIME_TYPE]: [".dcls"] },
+};
+const XLSX_FILE_TYPE = {
+  description: standaloneMenuTexts.items.xlsxFile,
+  accept: { [XLSX_MIME_TYPE]: [".xlsx"] },
+};
+
+const isXlsxName = (name) => /\.xlsx$/i.test(name || "");
+
+const downloadBlob = (blob, name) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+};
+
+if (isTopLevelWindow()) holdRecoveryLock();
 
 const requestRecoveryChoice = (snapshot) =>
   new Promise((resolve) => {
@@ -734,12 +783,25 @@ const App = () => {
     };
   }, [writeLiveValues]);
 
-  const handleExcelLoad = useCallback(async (file) => {
+  // Classeur .dcls ou .xlsx, reconnu à son contenu.
+  const readWorkbookFile = useCallback(async (file) => {
+    if (await isDclsFile(file)) {
+      const { sheets, definedNames } = await readDclsFile(file);
+      return { formulas: {}, sheets: ensureSheetCalcChains(sheets), definedNames };
+    }
     const fortuneData = await transformExcelToFortune(file);
-    const { formulas, sheets, definedNames: importedDefinedNames } = normalizeImportedWorkbook(fortuneData.sheets, {
+    return normalizeImportedWorkbook(fortuneData.sheets, {
       sheetPrefix,
       definedNames: fortuneData.definedNames,
     });
+  }, []);
+
+  const handleExcelLoad = useCallback(async (file) => {
+    const {
+      formulas,
+      sheets,
+      definedNames: importedDefinedNames,
+    } = await readWorkbookFile(file);
 
     autosaveGenerationRef.current += 1;
     window.clearTimeout(autosaveTimerRef.current);
@@ -754,7 +816,7 @@ const App = () => {
     autosaveEnabledRef.current = false;
     awaitingInitialWorkbookChangeRef.current = true;
     setSheetData(applyConditionalFormatting(sheets));
-  }, []);
+  }, [readWorkbookFile]);
 
   useEffect(() => {
     if (sheetData.length === 0) return undefined;
@@ -868,12 +930,8 @@ const App = () => {
         multiple: false,
         types: [
           {
-            description: "Excel workbook",
-            accept: {
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
-                ".xlsx",
-              ],
-            },
+            description: standaloneMenuTexts.items.workbookFiles,
+            accept: { ...DCLS_FILE_TYPE.accept, ...XLSX_FILE_TYPE.accept },
           },
         ],
       });
@@ -924,10 +982,20 @@ const App = () => {
     }
   }, []);
 
-  const getSuggestedFileName = useCallback(() => {
+  // Le nom du document avec l'extension donnée, la sienne remplacée.
+  const getFileName = useCallback((extension) => {
     const name = documentNameRef.current || standaloneMenuTexts.items.untitled;
-    return name.toLowerCase().endsWith(".xlsx") ? name : `${name}.xlsx`;
+    return name.replace(/\.(xlsx|dcls)$/i, "") + extension;
   }, []);
+
+  // Un classeur ouvert depuis un .xlsx y est enregistré ; tout autre en .dcls.
+  const createDocumentBlob = useCallback((name) => {
+    flushLiveUpdates();
+    const sheets = stripConditionalFormattingMarkers(sheetDataRef.current);
+    return isXlsxName(name)
+      ? exportToExcel(sheets, { returnBlob: true })
+      : writeDclsFile(sheets);
+  }, [flushLiveUpdates]);
 
   const writeDocumentToHandle = useCallback(
     async (handle) => {
@@ -939,10 +1007,7 @@ const App = () => {
         throw new DOMException("Write permission was not granted.", "NotAllowedError");
       }
 
-      const blob = await exportToExcel(
-        stripConditionalFormattingMarkers(sheetDataRef.current),
-        { returnBlob: true },
-      );
+      const blob = await createDocumentBlob(handle.name);
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
@@ -951,27 +1016,22 @@ const App = () => {
       await markSessionClean();
       await rememberFileHandle(handle);
     },
-    [markSessionClean, rememberFileHandle, updateDocumentIdentity],
+    [createDocumentBlob, markSessionClean, rememberFileHandle, updateDocumentIdentity],
   );
 
-  const saveDocumentAs = useCallback(async () => {
+  // Un dialogue par format : sur Mac, changer de format dans le dialogue du
+  // système ne change pas l'extension du nom.
+  const saveDocumentAs = useCallback(async (type) => {
     if (!supportsNativeFileSave || !isTopLevelWindow()) return;
 
     try {
       // Le picker doit précéder la génération asynchrone du classeur afin de
       // conserver l'activation utilisateur exigée par le navigateur.
+      const [extension] = Object.values(type.accept)[0];
       const handle = await window.showSaveFilePicker({
-        suggestedName: getSuggestedFileName(),
-        types: [
-          {
-            description: "Excel workbook",
-            accept: {
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
-                ".xlsx",
-              ],
-            },
-          },
-        ],
+        suggestedName: getFileName(extension),
+        types: [type],
+        excludeAcceptAllOption: true,
       });
       if (handle) await writeDocumentToHandle(handle);
     } catch (error) {
@@ -979,12 +1039,24 @@ const App = () => {
         console.error("❌ Échec de l'enregistrement :", error);
       }
     }
-  }, [getSuggestedFileName, supportsNativeFileSave, writeDocumentToHandle]);
+  }, [getFileName, supportsNativeFileSave, writeDocumentToHandle]);
+
+  const saveDocumentAsDcls = useCallback(
+    () => saveDocumentAs(DCLS_FILE_TYPE),
+    [saveDocumentAs],
+  );
+  const saveDocumentAsXlsx = useCallback(
+    () => saveDocumentAs(XLSX_FILE_TYPE),
+    [saveDocumentAs],
+  );
 
   const saveDocument = useCallback(async () => {
     if (!supportsNativeFileSave || !isTopLevelWindow()) return;
+    const saveAgain = isXlsxName(documentNameRef.current)
+      ? saveDocumentAsXlsx
+      : saveDocumentAsDcls;
     if (!fileHandleRef.current) {
-      await saveDocumentAs();
+      await saveAgain();
       return;
     }
 
@@ -992,12 +1064,17 @@ const App = () => {
       await writeDocumentToHandle(fileHandleRef.current);
     } catch (error) {
       if (error?.name === "NotAllowedError") {
-        await saveDocumentAs();
+        await saveAgain();
       } else if (error?.name !== "AbortError") {
         console.error("❌ Échec de l'enregistrement :", error);
       }
     }
-  }, [saveDocumentAs, supportsNativeFileSave, writeDocumentToHandle]);
+  }, [
+    saveDocumentAsDcls,
+    saveDocumentAsXlsx,
+    supportsNativeFileSave,
+    writeDocumentToHandle,
+  ]);
 
   const exportDocument = useCallback(async () => {
     if (!isTopLevelWindow() || sheetDataRef.current.length === 0) return;
@@ -1005,13 +1082,26 @@ const App = () => {
     try {
       await exportToExcel(
         stripConditionalFormattingMarkers(sheetDataRef.current),
-        { fileName: getSuggestedFileName() },
+        { fileName: getFileName(".xlsx") },
       );
       await markSessionClean();
     } catch (error) {
       console.error("❌ Échec de l'export :", error);
     }
-  }, [getSuggestedFileName, markSessionClean]);
+  }, [getFileName, markSessionClean]);
+
+  // Sans accès aux fichiers (Firefox, Safari), enregistrer télécharge.
+  const downloadDocument = useCallback(async () => {
+    if (!isTopLevelWindow() || sheetDataRef.current.length === 0) return;
+
+    try {
+      const name = getFileName(isXlsxName(documentNameRef.current) ? ".xlsx" : ".dcls");
+      downloadBlob(await createDocumentBlob(name), name);
+      await markSessionClean();
+    } catch (error) {
+      console.error("❌ Échec de l'enregistrement :", error);
+    }
+  }, [createDocumentBlob, getFileName, markSessionClean]);
 
   const loadFallback = useCallback(async () => {
     try {
@@ -1806,10 +1896,12 @@ const App = () => {
     }
 
     const start = async () => {
+      // Ouverte sur un fichier, la fenêtre ne propose rien d'autre : la copie
+      // reste pour un lancement ordinaire.
       if (isTopLevelWindow()) {
         try {
           const snapshot = await getRecoverySnapshot();
-          if (snapshot) {
+          if (snapshot && !(await isLaunchedWithFile())) {
             const choice = await requestRecoveryChoice(snapshot);
             if (choice === "restore") {
               normalizeCacheRef.current = new Map();
@@ -1822,9 +1914,10 @@ const App = () => {
               setDocumentName(restoredName);
               setDocumentDirty(true);
               setSheetData(applyConditionalFormatting(snapshot.sheets));
+              await adoptRecoverySnapshot(snapshot);
               return;
             }
-            await deleteRecoverySnapshot();
+            await discardRecoverySnapshot(snapshot);
           }
         } catch (error) {
           console.warn("Récupération IndexedDB indisponible :", error);
@@ -1851,6 +1944,23 @@ const App = () => {
     // initial au lieu d'être écrasé par lui.
     enqueueOp(start).catch(handleLoadError);
   }, [enqueueOp, loadExcelFromURL, handleLoadError, updateDocumentIdentity]);
+
+  // Fichiers ouverts depuis le système avec l'application installée, après le
+  // classeur initial.
+  useEffect(
+    () =>
+      listenToLaunchedFiles((handle) =>
+        enqueueOp(async () => {
+          try {
+            await openDroppedFile(await handle.getFile(), handle);
+          } catch (error) {
+            await handleLoadError(error);
+          }
+        }),
+      ),
+    [enqueueOp, handleLoadError, openDroppedFile],
+  );
+  const canInstall = useSyncExternalStore(subscribeToInstallOffer, canInstallApp);
   const workbookHooks = useMemo(() => ({
     afterRenderCell: (cell, cellInfo, context) => {
       const definition = parseSparklineFormula(cell?.f);
@@ -2112,7 +2222,7 @@ const App = () => {
         type="file"
         id="fileInput"
         style={{ display: "none" }}
-        accept=".xlsx"
+        accept=".dcls,.xlsx"
         onChange={async (event) => {
           const file = event.target.files[0];
           if (!file) return;
@@ -2226,7 +2336,11 @@ const App = () => {
         supportsNativeFileSave={supportsNativeFileSave}
         onOpenDocument={openDocument}
         onSaveDocument={saveDocument}
-        onSaveDocumentAs={saveDocumentAs}
+        onSaveDocumentAsDcls={saveDocumentAsDcls}
+        onSaveDocumentAsXlsx={saveDocumentAsXlsx}
+        onDownloadDocument={downloadDocument}
+        canInstall={canInstall}
+        onInstall={installApp}
         onExportDocument={exportDocument}
         onPrintDocument={openPrintDialog}
         recentFiles={recentFiles}

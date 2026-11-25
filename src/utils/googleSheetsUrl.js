@@ -16,5 +16,5 @@ export function extractGoogleSheetId(url) {
 }
 
 export function buildGoogleSheetProxyUrl(sheetId) {
-  return `${window.location.pathname}?gsheet_export=${encodeURIComponent(sheetId)}`;
+  return `index.php?gsheet_export=${encodeURIComponent(sheetId)}`;
 }

@@ -18,12 +18,13 @@
 <p>DocCells se abre con un libro vacío de una hoja. Para volver a empezar con un libro vacío, recargue la página o abra DocCells en otra pestaña del navegador.</p>
 <h2 id="ouvrir">Abrir un libro</h2>
 <div class="table"><table><thead><tr><th>Medio</th><th>Efecto</th></tr></thead><tbody>
-<tr><td><i data-i="open"></i>, <strong>Archivo › Abrir</strong>, <kbd>Ctrl</kbd> <kbd>O</kbd></td><td>elegir un archivo <code>.xlsx</code> del ordenador</td></tr>
+<tr><td><i data-i="open"></i>, <strong>Archivo › Abrir</strong>, <kbd>Ctrl</kbd> <kbd>O</kbd></td><td>elegir un archivo <code>.dcls</code> o <code>.xlsx</code> del ordenador</td></tr>
 <tr><td>Arrastrar el archivo a la página</td><td>un velo indica dónde soltarlo; el libro sustituye al que estaba abierto</td></tr>
 <tr><td><strong>Archivo › Abrir un archivo reciente</strong></td><td>los diez últimos archivos abiertos o guardados (Chrome y Edge)</td></tr>
+<tr><td>Doble clic en un archivo</td><td>si DocCells está <a href="installer.html#double-clic">instalado</a></td></tr>
 <tr><td>Un enlace <code>?url=…</code></td><td>un libro en línea o un Google Sheet (<a href="partager.html#url">compartir</a>)</td></tr>
 </tbody></table></div>
-<p>El único formato que se lee es Excel <code>.xlsx</code>. Los antiguos <code>.xls</code>, los <code>.ods</code> y los <code>.csv</code> deben convertirse antes. Lo que se conserva de un archivo de Excel se describe en <a href="excel.html">Compatibilidad con Excel</a>.</p>
+<p>DocCells lee sus propios archivos, <code>.dcls</code>, y los libros de Excel <code>.xlsx</code>. Los antiguos <code>.xls</code>, los <code>.ods</code> y los <code>.csv</code> deben convertirse antes. Lo que se conserva de un archivo de Excel se describe en <a href="excel.html">Compatibilidad con Excel</a>.</p>
 <div class="warn"><p>Abrir un libro sustituye al que se muestra: guarde antes los cambios.</p></div>
 <h3 id="recents">Archivos recientes</h3>
 <p>El navegador puede volver a pedir permiso para leer el archivo. Un archivo movido, renombrado o eliminado se retira de la lista. <strong>Borrar la lista</strong> la vacía. La lista permanece en este navegador, en este ordenador.</p>
@@ -31,17 +32,25 @@
 <h3>Chrome y Edge</h3>
 <div class="table"><table><thead><tr><th>Comando</th><th>Efecto</th></tr></thead><tbody>
 <tr><td><i data-i="save"></i>, <strong>Archivo › Guardar</strong>, <kbd>Ctrl</kbd> <kbd>S</kbd></td><td>la primera vez pregunta dónde guardar el archivo; después lo sustituye sin preguntar</td></tr>
-<tr><td><strong>Archivo › Guardar como...</strong></td><td>elegir otro archivo</td></tr>
+<tr><td><strong>Archivo › Guardar como</strong></td><td>elegir otro archivo, u otro formato</td></tr>
 </tbody></table></div>
 <p>Un archivo abierto con <i data-i="open"></i>, desde los recientes o soltado en la página se vuelve a guardar en su sitio; el navegador pide una vez permiso para modificarlo.</p>
 <p>El nombre del libro está al final de la barra de menús. Un punto rojo indica cambios sin guardar; el título de la pestaña del navegador empieza entonces por ●.</p>
 <h3>Firefox, Safari</h3>
-<p>Estos navegadores no permiten escribir en un archivo. <strong>Archivo › Exportar</strong> o <kbd>Ctrl</kbd> <kbd>S</kbd> descarga el libro, con el nombre del libro abierto.</p>
+<p>Estos navegadores no permiten escribir en un archivo. <strong>Archivo › Guardar</strong> o <kbd>Ctrl</kbd> <kbd>S</kbd> descarga el libro, con el nombre del libro abierto; <strong>Archivo › Exportar</strong> lo descarga en <code>.xlsx</code>.</p>
+<h2 id="dcls">El formato .dcls</h2>
+<p>Un libro nuevo se guarda en <code>.dcls</code>, el formato de DocCells. Conserva todo el contenido del libro, incluidos las <a href="listes.html">listas</a> y los <a href="images-liens.html#liens">enlaces</a>, y el archivo es mucho más ligero que un <code>.xlsx</code>: una fórmula rellenada solo se escribe una vez, y los resultados se recalculan al abrirlo.</p>
+<ul>
+<li>Un libro abierto desde un <code>.xlsx</code> se sigue guardando en <code>.xlsx</code>.</li>
+<li>Para cambiar de formato: <strong>Archivo › Guardar como</strong>, y elegir el tipo de archivo.</li>
+<li>Un <code>.dcls</code> solo se abre en DocCells. Para enviarlo a quien usa Excel, guardarlo en <code>.xlsx</code>.</li>
+</ul>
 <h2 id="recuperer">Recuperar un libro no guardado</h2>
 <p>Mientras hay cambios sin guardar, DocCells conserva una copia en el navegador, actualizada menos de un segundo después de cada cambio. Si la página se cierra sin guardar, la siguiente apertura de DocCells propone, con la fecha de la copia, restaurarla (<strong>Restaurar</strong>) o no (<strong>Ignorar</strong>).</p>
 <ul>
 <li>Guardar, exportar o abrir otro libro borra esta copia.</li>
 <li>Ignorar la copia la elimina definitivamente.</li>
+<li>Cada ventana o pestaña de DocCells tiene su copia.</li>
 <li>La copia solo se hace cuando DocCells ocupa toda la página, no cuando está integrado en otra.</li>
 </ul>
 <h2 id="langue">Idioma</h2>

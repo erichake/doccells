@@ -18,12 +18,13 @@
 <p>DocCells öffnet eine leere Arbeitsmappe mit einem Blatt. Um wieder mit einer leeren Mappe zu beginnen, die Seite neu laden oder DocCells in einem anderen Browser-Tab öffnen.</p>
 <h2 id="ouvrir">Eine Arbeitsmappe öffnen</h2>
 <div class="table"><table><thead><tr><th>Weg</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><i data-i="open"></i>, <strong>Datei › Öffnen</strong>, <kbd>Strg</kbd> <kbd>O</kbd></td><td>eine <code>.xlsx</code>-Datei des Computers wählen</td></tr>
+<tr><td><i data-i="open"></i>, <strong>Datei › Öffnen</strong>, <kbd>Strg</kbd> <kbd>O</kbd></td><td>eine <code>.dcls</code>- oder <code>.xlsx</code>-Datei des Computers wählen</td></tr>
 <tr><td>Die Datei auf die Seite ziehen</td><td>ein Schleier zeigt, wo sie abzulegen ist; die Mappe ersetzt die geöffnete</td></tr>
 <tr><td><strong>Datei › Zuletzt verwendete Datei öffnen</strong></td><td>die letzten zehn geöffneten oder gespeicherten Dateien (Chrome und Edge)</td></tr>
+<tr><td>Doppelklick auf eine Datei</td><td>wenn DocCells <a href="installer.html#double-clic">installiert</a> ist</td></tr>
 <tr><td>Ein Link <code>?url=…</code></td><td>eine Arbeitsmappe im Netz oder ein Google Sheet (<a href="partager.html#url">teilen</a>)</td></tr>
 </tbody></table></div>
-<p>Gelesen wird nur das Excel-Format <code>.xlsx</code>. Alte <code>.xls</code>-, <code>.ods</code>- und <code>.csv</code>-Dateien sind vorher umzuwandeln. Was aus einer Excel-Datei übernommen wird, steht unter <a href="excel.html">Excel-Kompatibilität</a>.</p>
+<p>DocCells liest seine eigenen Dateien, <code>.dcls</code>, und Excel-Arbeitsmappen <code>.xlsx</code>. Alte <code>.xls</code>-, <code>.ods</code>- und <code>.csv</code>-Dateien sind vorher umzuwandeln. Was aus einer Excel-Datei übernommen wird, steht unter <a href="excel.html">Excel-Kompatibilität</a>.</p>
 <div class="warn"><p>Das Öffnen einer Arbeitsmappe ersetzt die angezeigte: vorher die Änderungen speichern.</p></div>
 <h3 id="recents">Zuletzt verwendete Dateien</h3>
 <p>Der Browser kann erneut um Erlaubnis bitten, die Datei zu lesen. Eine verschobene, umbenannte oder gelöschte Datei wird aus der Liste entfernt. <strong>Liste leeren</strong> leert sie. Die Liste bleibt in diesem Browser auf diesem Computer.</p>
@@ -31,17 +32,25 @@
 <h3>Chrome und Edge</h3>
 <div class="table"><table><thead><tr><th>Befehl</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td><i data-i="save"></i>, <strong>Datei › Speichern</strong>, <kbd>Strg</kbd> <kbd>S</kbd></td><td>fragt beim ersten Mal nach dem Speicherort; ersetzt die Datei danach ohne Nachfrage</td></tr>
-<tr><td><strong>Datei › Speichern unter...</strong></td><td>eine andere Datei wählen</td></tr>
+<tr><td><strong>Datei › Speichern unter</strong></td><td>eine andere Datei oder ein anderes Format wählen</td></tr>
 </tbody></table></div>
 <p>Eine mit <i data-i="open"></i>, aus der Liste oder durch Ablegen geöffnete Datei wird an ihrem Ort gespeichert; der Browser bittet einmal um Erlaubnis, sie zu ändern.</p>
 <p>Der Name der Arbeitsmappe steht am Ende der Menüleiste. Ein roter Punkt zeigt nicht gespeicherte Änderungen an; der Titel des Browser-Tabs beginnt dann mit ●.</p>
 <h3>Firefox, Safari</h3>
-<p>Diese Browser erlauben es nicht, in eine Datei zu schreiben. <strong>Datei › Exportieren</strong> oder <kbd>Strg</kbd> <kbd>S</kbd> lädt die Arbeitsmappe unter dem Namen der geöffneten Mappe herunter.</p>
+<p>Diese Browser erlauben es nicht, in eine Datei zu schreiben. <strong>Datei › Speichern</strong> oder <kbd>Strg</kbd> <kbd>S</kbd> lädt die Arbeitsmappe unter dem Namen der geöffneten Mappe herunter; <strong>Datei › Exportieren</strong> lädt sie als <code>.xlsx</code> herunter.</p>
+<h2 id="dcls">Das Format .dcls</h2>
+<p>Eine neue Arbeitsmappe wird als <code>.dcls</code> gespeichert, im Format von DocCells. Es bewahrt den ganzen Inhalt der Mappe, auch <a href="listes.html">Listen</a> und <a href="images-liens.html#liens">Links</a>, und die Datei ist viel kleiner als eine <code>.xlsx</code>: Eine ausgefüllte Formel steht nur einmal darin, und die Ergebnisse werden beim Öffnen neu berechnet.</p>
+<ul>
+<li>Eine aus einer <code>.xlsx</code>-Datei geöffnete Mappe wird weiter als <code>.xlsx</code> gespeichert.</li>
+<li>Format wechseln: <strong>Datei › Speichern unter</strong>, dann den Dateityp wählen.</li>
+<li>Eine <code>.dcls</code>-Datei öffnet sich nur in DocCells. Für jemanden, der Excel verwendet, als <code>.xlsx</code> speichern.</li>
+</ul>
 <h2 id="recuperer">Eine nicht gespeicherte Mappe wiederherstellen</h2>
 <p>Solange es nicht gespeicherte Änderungen gibt, hält DocCells im Browser eine Kopie, die weniger als eine Sekunde nach jeder Änderung aktualisiert wird. Wird die Seite ohne Speichern geschlossen, schlägt DocCells beim nächsten Öffnen mit dem Datum der Kopie vor, sie wiederherzustellen (<strong>Wiederherstellen</strong>) oder nicht (<strong>Ignorieren</strong>).</p>
 <ul>
 <li>Speichern, Exportieren oder das Öffnen einer anderen Mappe löscht diese Kopie.</li>
 <li>Die Kopie zu ignorieren löscht sie endgültig.</li>
+<li>Jedes Fenster und jeder Tab von DocCells hat seine Kopie.</li>
 <li>Die Kopie wird nur angelegt, wenn DocCells die ganze Seite einnimmt, nicht wenn es in eine andere eingebettet ist.</li>
 </ul>
 <h2 id="langue">Sprache</h2>

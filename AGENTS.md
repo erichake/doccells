@@ -20,6 +20,14 @@ comme `5175`, meme si `5174` est deja occupe.
 Le script `dev` utilise `vite --force --port 5174 --strictPort` pour garantir
 que l'application ne bascule pas silencieusement vers un autre port.
 
+## Fichiers .dcls, installation
+
+Le format natif `.dcls` est décrit dans `DCLS_FORMAT.md` (évolution purement
+additive), l'application installable et les scripts d'icônes dans
+`INSTALLATION.md` : les lire avant d'y toucher. DocCells est aussi intégré dans
+DocShare (DocTools, `openExcel` / `getExcelAsBase64` en `.xlsx`) et dans DocGeo
+(`EMBED.md`) : aucun de ces changements ne doit modifier ce qu'ils reçoivent.
+
 ## Manuel d'utilisation
 
 Le manuel est un mini-site statique dans `public/tutorials/<langue>/`, une page

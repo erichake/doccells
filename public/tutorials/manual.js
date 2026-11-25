@@ -4,7 +4,7 @@
 // Même mécanisme que le manuel de DocGeo.
 
 const PAGES = [
-    ["index.html", "demarrage.html", "interface.html"],
+    ["index.html", "demarrage.html", "installer.html", "interface.html"],
     [
         "saisie.html",
         "selection.html",

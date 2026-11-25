@@ -18,12 +18,13 @@
 <p>DocCells 打开时是一个只有一张工作表的空工作簿。要重新从空工作簿开始，请刷新页面，或在浏览器的另一个标签页中打开 DocCells。</p>
 <h2 id="ouvrir">打开工作簿</h2>
 <div class="table"><table><thead><tr><th>方式</th><th>效果</th></tr></thead><tbody>
-<tr><td><i data-i="open"></i>、<strong>文件 › 打开</strong>、<kbd>Ctrl</kbd> <kbd>O</kbd></td><td>选择计算机上的 <code>.xlsx</code> 文件</td></tr>
+<tr><td><i data-i="open"></i>、<strong>文件 › 打开</strong>、<kbd>Ctrl</kbd> <kbd>O</kbd></td><td>选择计算机上的 <code>.dcls</code> 或 <code>.xlsx</code> 文件</td></tr>
 <tr><td>将文件拖到页面上</td><td>遮罩提示放置位置；该工作簿替换当前打开的工作簿</td></tr>
 <tr><td><strong>文件 › 打开最近的文件</strong></td><td>最近打开或保存的十个文件（Chrome 和 Edge）</td></tr>
+<tr><td>双击文件</td><td>如果已<a href="installer.html#double-clic">安装</a> DocCells</td></tr>
 <tr><td><code>?url=…</code> 链接</td><td>在线工作簿或 Google 表格（<a href="partager.html#url">共享</a>）</td></tr>
 </tbody></table></div>
-<p>只读取 Excel <code>.xlsx</code> 格式。旧的 <code>.xls</code>、<code>.ods</code> 和 <code>.csv</code> 文件需先转换。从 Excel 文件中保留的内容见<a href="excel.html">与 Excel 的兼容性</a>。</p>
+<p>DocCells 读取自己的 <code>.dcls</code> 文件和 Excel <code>.xlsx</code> 工作簿。旧的 <code>.xls</code>、<code>.ods</code> 和 <code>.csv</code> 文件需先转换。从 Excel 文件中保留的内容见<a href="excel.html">与 Excel 的兼容性</a>。</p>
 <div class="warn"><p>打开工作簿会替换当前显示的工作簿：请先保存更改。</p></div>
 <h3 id="recents">最近文件</h3>
 <p>浏览器可能再次请求读取文件的权限。已移动、重命名或删除的文件会从列表中移除。<strong>清除列表</strong> 清空列表。列表保存在本计算机的此浏览器中。</p>
@@ -31,17 +32,25 @@
 <h3>Chrome 和 Edge</h3>
 <div class="table"><table><thead><tr><th>命令</th><th>效果</th></tr></thead><tbody>
 <tr><td><i data-i="save"></i>、<strong>文件 › 保存</strong>、<kbd>Ctrl</kbd> <kbd>S</kbd></td><td>第一次询问文件位置；之后直接替换，不再询问</td></tr>
-<tr><td><strong>文件 › 另存为...</strong></td><td>选择另一个文件</td></tr>
+<tr><td><strong>文件 › 另存为</strong></td><td>选择另一个文件或另一种格式</td></tr>
 </tbody></table></div>
 <p>用 <i data-i="open"></i>、从最近文件或通过拖放打开的文件会保存回原处；浏览器会请求一次修改权限。</p>
 <p>工作簿的名称在菜单栏末尾。红点表示有未保存的更改；此时浏览器标签页的标题以 ● 开头。</p>
 <h3>Firefox、Safari</h3>
-<p>这些浏览器不允许写入文件。<strong>文件 › 导出</strong> 或 <kbd>Ctrl</kbd> <kbd>S</kbd> 以当前工作簿的名称下载工作簿。</p>
+<p>这些浏览器不允许写入文件。<strong>文件 › 保存</strong> 或 <kbd>Ctrl</kbd> <kbd>S</kbd> 以当前工作簿的名称下载工作簿；<strong>文件 › 导出</strong> 下载为 <code>.xlsx</code>。</p>
+<h2 id="dcls">.dcls 格式</h2>
+<p>新工作簿保存为 <code>.dcls</code>，即 DocCells 的格式。它保留工作簿的全部内容，包括<a href="listes.html">列表</a>和<a href="images-liens.html#liens">链接</a>，而且文件比 <code>.xlsx</code> 小得多：填充的公式只写一次，结果在打开时重新计算。</p>
+<ul>
+<li>从 <code>.xlsx</code> 打开的工作簿仍保存为 <code>.xlsx</code>。</li>
+<li>更改格式：<strong>文件 › 另存为</strong>，然后选择文件类型。</li>
+<li><code>.dcls</code> 只能在 DocCells 中打开。要发给使用 Excel 的人，请保存为 <code>.xlsx</code>。</li>
+</ul>
 <h2 id="recuperer">恢复未保存的工作簿</h2>
 <p>只要有未保存的更改，DocCells 就在浏览器中保留一份副本，每次更改后不到一秒即更新。如果页面未保存就关闭，下次打开 DocCells 时会显示副本的日期，并询问是否恢复（<strong>恢复</strong> 或 <strong>忽略</strong>）。</p>
 <ul>
 <li>保存、导出或打开另一个工作簿会清除该副本。</li>
 <li>忽略副本会将其永久删除。</li>
+<li>DocCells 的每个窗口或标签页都有自己的副本。</li>
 <li>仅当 DocCells 占据整个页面时才保留副本，嵌入其他页面时不保留。</li>
 </ul>
 <h2 id="langue">语言</h2>

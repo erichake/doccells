@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/hi.md: do not edit. -->
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DocCells इंस्टॉल करना — DocCells पुस्तिका</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>DocCells इंस्टॉल करना</h1>
+<p class="lead">Chrome और Edge में, macOS, Windows या Linux पर, DocCells कंप्यूटर पर एक ऐप्लिकेशन की तरह इंस्टॉल होता है। इसके लिए न एडमिनिस्ट्रेटर अधिकार चाहिए, न कोई सॉफ़्टवेयर डाउनलोड करना पड़ता है।</p>
+<h2 id="installer">इंस्टॉल करना</h2>
+<ol>
+<li>DocCells को Chrome या Edge में खोलें।</li>
+<li><strong>फ़ाइल › इस कंप्यूटर पर DocCells इंस्टॉल करें…</strong> चुनें।</li>
+<li><strong>इंस्टॉल करें</strong> से पुष्टि करें: DocCells तुरंत अपनी अलग विंडो में खुल जाता है।</li>
+</ol>
+<p>यह विकल्प तभी दिखता है जब ब्राउज़र इंस्टॉल करने का प्रस्ताव देता है: पहले से इंस्टॉल DocCells में नहीं, और Firefox या Safari में भी नहीं। ब्राउज़र यह प्रस्ताव पता बार के दाईं ओर एक आइकन से भी देता है।</p>
+<h2 id="avantages">इससे क्या मिलता है</h2>
+<ul>
+<li>DocCells की अपनी विंडो होती है, बिना पता बार और टैब के, और यह किसी सॉफ़्टवेयर की तरह Dock, Start मेनू या ऐप्लिकेशन मेनू से खुलता है।</li>
+<li>यह इंटरनेट कनेक्शन के बिना काम करता है (<a href="#hors-ligne">कनेक्शन के बिना</a>)।</li>
+<li>किसी <code>.dcls</code> वर्कबुक पर डबल-क्लिक करने से वह DocCells में खुलती है (<a href="#double-clic">डबल-क्लिक से वर्कबुक खोलना</a>)।</li>
+</ul>
+<h2 id="hors-ligne">कनेक्शन के बिना</h2>
+<p>पहली बार ऑनलाइन खोलने के बाद, DocCells कनेक्शन के बिना खुलता और काम करता है: गणना करना, कंप्यूटर पर फ़ाइलें खोलना और सहेजना। केवल लिंक से खोली गई वर्कबुक (<a href="partager.html#url">साझा करना</a>), किसी और पृष्ठ में DocCells (DocGeo…) और इस पुस्तिका के लिए कनेक्शन चाहिए।</p>
+<h2 id="double-clic">डबल-क्लिक से वर्कबुक खोलना</h2>
+<p>किसी <code>.dcls</code> फ़ाइल पर डबल-क्लिक करने से वह DocCells की विंडो में दिखती है, और <kbd>Ctrl</kbd> <kbd>S</kbd> उसे उसी जगह सहेजता है। हर फ़ाइल की अपनी विंडो होती है।</p>
+<p><code>.xlsx</code> फ़ाइल भी DocCells में खुलती है: राइट-क्लिक, <strong>इसके साथ खोलें</strong>, DocCells। इसे हमेशा के लिए करने को: Mac पर, Finder में, <strong>जानकारी प्राप्त करें › इसके साथ खोलें</strong>, DocCells, फिर <strong>सभी बदलें</strong>; Windows पर, <strong>इसके साथ खोलें › दूसरा ऐप चुनें</strong>, DocCells, <strong>हमेशा</strong>।</p>
+<h2 id="icones-mac">Mac पर .dcls का आइकन</h2>
+<p>Mac पर <code>.dcls</code> वर्कबुक का आइकन एक पन्ने पर DocCells का आइकन होता है, जिसमें एक्सटेंशन धूसर रंग में होता है। उसे उसका अपना आइकन देने के लिए Terminal खोलें (⌘ स्पेस, फिर Terminal टाइप करें), यह पंक्ति पेस्ट करें और Return दबाएँ।</p>
+<p>इसके बाद कमांड नए आइकन दिखाने के लिए Finder को फिर से चालू करती है: उसकी खुली विंडो बंद हो जाती हैं।</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>ब्राउज़र के अपडेट के बाद भी यह आइकन बना रहता है। यह कमांड एक छोटा ऐप, DocCells Types, बनाती है, जो केवल आइकन घोषित करता है और कभी नहीं खुलता। <code>.xlsx</code> फ़ाइलों का आइकन उसी सॉफ़्टवेयर का रहता है जो उन्हें खोलता है; macOS उसे बदलने नहीं देता।</p>
+<p>मूल आइकन वापस पाने के लिए यह पंक्ति पेस्ट करें:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Windows पर .dcls का आइकन</h2>
+<p>Windows पर DocCells से खुलने वाली वर्कबुक का आइकन खाली सफ़ेद होता है। उसे उसका अपना आइकन देने के लिए PowerShell खोलें (Start मेन्यू, फिर PowerShell टाइप करें), यह पंक्ति पेस्ट करें और Enter दबाएँ। यह कमांड कुछ नहीं माँगती और कंप्यूटर को फिर से चालू नहीं करती।</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>इसे DocCells इंस्टॉल करने के बाद चलाएँ, और अगर ब्राउज़र के अपडेट के बाद आइकन गायब हो जाएँ तो फिर से चलाएँ। DocCells से खुलने वाली <code>.xlsx</code> फ़ाइलों को भी आइकन मिलता है; दूसरे सॉफ़्टवेयर से खुलने वाली अपना आइकन रखती हैं। अगर <code>.dcls</code> फ़ाइलें अभी DocCells से नहीं खुलतीं, तो यह कमांड बता देती है।</p>
+<p>मूल आइकन वापस पाने के लिए यह पंक्ति पेस्ट करें:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Linux पर .dcls का आइकन</h2>
+<p>Linux पर <code>.dcls</code> वर्कबुक का आइकन सामान्य होता है। उसे उसका अपना आइकन देने के लिए टर्मिनल खोलें, यह पंक्ति पेस्ट करें और Enter दबाएँ। यह कमांड कुछ नहीं माँगती और कंप्यूटर को फिर से चालू नहीं करती।</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>इसे Chrome से DocCells इंस्टॉल करने के बाद चलाएँ। आइकन देखने के लिए फ़ाइल मैनेजर बंद करके फिर से खोलें।</p>
+<p>मूल आइकन वापस पाने के लिए यह पंक्ति पेस्ट करें:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">अपडेट</h2>
+<p>DocCells अपने आप अपडेट होता है। DocCells खुलने पर नया संस्करण डाउनलोड होता है, और अगली बार शुरू करने से काम में आता है, जब उसकी सभी विंडो बंद हो चुकी हों। कनेक्शन के बिना, DocCells अपने मौजूदा संस्करण से काम करता रहता है।</p>
+<h2 id="desinstaller">अनइंस्टॉल करना</h2>
+<p>DocCells की विंडो में, ब्राउज़र का ⋮ मेनू खोलें, फिर <strong>DocCells को अनइंस्टॉल करें</strong>। Windows पर, DocCells को <strong>सेटिंग्स › ऐप्स</strong> से भी अनइंस्टॉल किया जा सकता है। आपकी वर्कबुक पर कोई असर नहीं पड़ता।</p>
+<h2 id="autres-navigateurs">Firefox और Safari में</h2>
+<p>Firefox DocCells को इंस्टॉल नहीं करता: इसे एक टैब में इस्तेमाल किया जाता है। Mac पर Safari इसे Dock में रख सकता है (<strong>फ़ाइल › Dock में जोड़ें</strong>), अपनी अलग विंडो में, लेकिन डबल-क्लिक से वर्कबुक खोलने की सुविधा के बिना।</p>
+</main>
+</body>
+</html>

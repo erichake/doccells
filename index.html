@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="google" content="notranslate" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      // L'application installable est index.html (INSTALLATION.md) : l'adresse
+      // du dossier seul n'est pas dans sa portée.
+      if (window.self === window.top && location.pathname.endsWith("/"))
+        history.replaceState(null, "", "index.html" + location.search + location.hash);
+    </script>
+    <link rel="manifest" href="/doccells.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DocCells</title>
     <style>

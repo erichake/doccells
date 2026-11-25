@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/pt.md: do not edit. -->
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Instalar o DocCells — Manual do DocCells</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Instalar o DocCells</h1>
+<p class="lead">No Chrome e no Edge, em macOS, Windows ou Linux, o DocCells instala-se no computador como uma aplicação. Não são precisos direitos de administrador nem programas para descarregar.</p>
+<h2 id="installer">Instalar</h2>
+<ol>
+<li>Abrir o DocCells no Chrome ou no Edge.</li>
+<li>Escolher <strong>Ficheiro › Instalar o DocCells neste computador…</strong></li>
+<li>Confirmar com <strong>Instalar</strong>: o DocCells abre logo na sua própria janela.</li>
+</ol>
+<p>Esta entrada só aparece quando o navegador propõe a instalação: não no DocCells já instalado, nem no Firefox ou no Safari. O navegador também a propõe por um ícone à direita da barra de endereços.</p>
+<h2 id="avantages">O que se ganha</h2>
+<ul>
+<li>O DocCells tem a sua janela, sem barra de endereços nem separadores, e abre-se a partir da Dock, do menu Iniciar ou do menu das aplicações, como um programa.</li>
+<li>Funciona sem ligação à Internet (<a href="#hors-ligne">Sem ligação</a>).</li>
+<li>Um duplo clique num livro <code>.dcls</code> abre-o no DocCells (<a href="#double-clic">Abrir um livro com um duplo clique</a>).</li>
+</ul>
+<h2 id="hors-ligne">Sem ligação</h2>
+<p>Depois de uma primeira abertura em linha, o DocCells abre e funciona sem ligação: calcular, abrir e guardar ficheiros no computador. Só precisam de ligação os livros abertos por uma ligação (<a href="partager.html#url">partilhar</a>), o DocCells dentro de outra página (DocGeo…) e este manual.</p>
+<h2 id="double-clic">Abrir um livro com um duplo clique</h2>
+<p>Um duplo clique num ficheiro <code>.dcls</code> mostra-o numa janela do DocCells, e <kbd>Ctrl</kbd> <kbd>S</kbd> guarda-o no seu lugar. Cada ficheiro tem a sua janela.</p>
+<p>Um ficheiro <code>.xlsx</code> também abre no DocCells: clique direito, <strong>Abrir com</strong>, DocCells. Para que seja sempre assim: no Mac, no Finder, <strong>Obter informações › Abrir com</strong>, DocCells, e depois <strong>Alterar tudo</strong>; no Windows, <strong>Abrir com › Escolher outra aplicação</strong>, DocCells, <strong>Sempre</strong>.</p>
+<h2 id="icones-mac">Ícone dos .dcls no Mac</h2>
+<p>No Mac, um livro <code>.dcls</code> tem como ícone o do DocCells sobre uma página, com a extensão a cinzento. Para que tenha o seu próprio ícone, abrir o Terminal (⌘ Espaço, depois escrever Terminal), colar esta linha e premir Return.</p>
+<p>O comando reinicia depois o Finder para mostrar os novos ícones: as janelas abertas do Finder fecham-se.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>Este ícone mantém-se depois das atualizações do navegador. O comando cria uma pequena aplicação, DocCells Types, que apenas declara o ícone e nunca se abre. Os <code>.xlsx</code> mantêm o ícone do programa que os abre, que o macOS não deixa substituir.</p>
+<p>Para voltar aos ícones de origem, colar esta linha:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Ícone dos .dcls no Windows</h2>
+<p>No Windows, um livro aberto pelo DocCells tem um ícone em branco. Para que tenha o seu próprio ícone, abrir o PowerShell (menu Iniciar, depois escrever PowerShell), colar esta linha e premir Enter. O comando não pede nada e não reinicia o computador.</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>Executá-lo depois de instalar o DocCells, e de novo se os ícones desaparecerem depois de uma atualização do navegador. Os <code>.xlsx</code> que o DocCells abre também recebem um ícone; os que outro programa abre mantêm o seu. Se os <code>.dcls</code> ainda não abrem com o DocCells, o comando avisa.</p>
+<p>Para voltar aos ícones de origem, colar esta linha:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Ícone dos .dcls no Linux</h2>
+<p>No Linux, um livro <code>.dcls</code> tem um ícone genérico. Para que tenha o seu próprio ícone, abrir um terminal, colar esta linha e premir Enter. O comando não pede nada e não reinicia o computador.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>Executá-lo depois de instalar o DocCells a partir do Chrome. Fechar e voltar a abrir o gestor de ficheiros para ver os ícones.</p>
+<p>Para voltar aos ícones de origem, colar esta linha:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">Atualizações</h2>
+<p>O DocCells atualiza-se sozinho. Uma nova versão é descarregada quando o DocCells abre e é usada a partir do arranque seguinte, depois de fechadas todas as suas janelas. Sem ligação, o DocCells continua com a versão que tem.</p>
+<h2 id="desinstaller">Desinstalar</h2>
+<p>Na janela do DocCells, abrir o menu ⋮ do navegador e depois <strong>Desinstalar DocCells</strong>. No Windows, o DocCells também se desinstala em <strong>Definições › Aplicações</strong>. Os livros não são afetados.</p>
+<h2 id="autres-navigateurs">No Firefox e no Safari</h2>
+<p>O Firefox não instala o DocCells: usa-se num separador. O Safari no Mac pode pô-lo na Dock (<strong>Ficheiro › Adicionar à Dock</strong>), na sua própria janela, mas sem abrir os livros com um duplo clique.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/zh.md: do not edit. -->
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>安装 DocCells — DocCells 手册</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>安装 DocCells</h1>
+<p class="lead">在 Chrome 和 Edge 中，无论是 macOS、Windows 还是 Linux，DocCells 都可以像应用程序一样安装到计算机上。既不需要管理员权限，也不需要下载任何软件。</p>
+<h2 id="installer">安装</h2>
+<ol>
+<li>在 Chrome 或 Edge 中打开 DocCells。</li>
+<li>选择 <strong>文件 › 在此电脑上安装 DocCells…</strong></li>
+<li>点击<strong>安装</strong>确认：DocCells 会立即在自己的窗口中打开。</li>
+</ol>
+<p>只有当浏览器提供安装时才会出现此菜单项：已安装的 DocCells 中不会出现，Firefox 和 Safari 中也不会出现。浏览器也会通过地址栏右侧的图标提供安装。</p>
+<h2 id="avantages">安装后的好处</h2>
+<ul>
+<li>DocCells 拥有自己的窗口，没有地址栏和标签页，可以像普通软件一样从程序坞、开始菜单或应用程序菜单启动。</li>
+<li>无需联网即可使用（<a href="#hors-ligne">离线使用</a>）。</li>
+<li>双击 <code>.dcls</code> 工作簿，即可在 DocCells 中打开（<a href="#double-clic">双击打开工作簿</a>）。</li>
+</ul>
+<h2 id="hors-ligne">离线使用</h2>
+<p>首次联网打开之后，DocCells 无需联网即可打开和使用：计算，以及在计算机上打开和保存文件。只有通过链接打开的工作簿（<a href="partager.html#url">共享</a>）、其他页面中的 DocCells（DocGeo 等）和本手册需要联网。</p>
+<h2 id="double-clic">双击打开工作簿</h2>
+<p>双击 <code>.dcls</code> 文件，即在 DocCells 窗口中显示；<kbd>Ctrl</kbd> <kbd>S</kbd> 将其保存回原处。每个文件有自己的窗口。</p>
+<p><code>.xlsx</code> 文件也可以在 DocCells 中打开：右键点击，<strong>打开方式</strong>，选择 DocCells。要一直如此：在 Mac 的访达中，<strong>显示简介 › 打开方式</strong>，选择 DocCells，再点<strong>全部更改</strong>；在 Windows 中，<strong>打开方式 › 选择其他应用</strong>，DocCells，<strong>始终</strong>。</p>
+<h2 id="icones-mac">Mac 上的 .dcls 图标</h2>
+<p>在 Mac 上，<code>.dcls</code> 工作簿的图标是一页纸上的 DocCells 图标，扩展名以灰色显示。要让它拥有自己的图标，请打开“终端”（按 ⌘ 空格，然后输入“终端”），粘贴下面这行命令并按回车键。</p>
+<p>随后该命令会重新启动“访达”以显示新图标：它打开的窗口会关闭。</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>浏览器更新后，此图标仍会保留。该命令会创建一个小应用 DocCells Types，它只声明图标，从不打开。<code>.xlsx</code> 文件保留打开它的软件的图标，macOS 不允许替换。</p>
+<p>要恢复原来的图标，请粘贴下面这行命令：</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Windows 上的 .dcls 图标</h2>
+<p>在 Windows 上，由 DocCells 打开的工作簿显示为空白图标。要让它拥有自己的图标，请打开 PowerShell（在“开始”菜单中输入 PowerShell），粘贴下面这行命令并按回车键。该命令不要求输入任何内容，也不会重新启动计算机。</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>请在安装 DocCells 之后运行它；如果浏览器更新后图标消失，请再次运行。由 DocCells 打开的 <code>.xlsx</code> 文件也会得到图标；由其他软件打开的保留原有图标。如果 <code>.dcls</code> 还不是用 DocCells 打开，命令会提示。</p>
+<p>要恢复原来的图标，请粘贴下面这行命令：</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Linux 上的 .dcls 图标</h2>
+<p>在 Linux 上，<code>.dcls</code> 工作簿显示为通用图标。要让它拥有自己的图标，请打开终端，粘贴下面这行命令并按回车键。该命令不要求输入任何内容，也不会重新启动计算机。</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>请在通过 Chrome 安装 DocCells 之后运行它。关闭并重新打开文件管理器即可看到图标。</p>
+<p>要恢复原来的图标，请粘贴下面这行命令：</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">更新</h2>
+<p>DocCells 会自动更新。新版本在 DocCells 打开时下载，并在关闭其所有窗口后的下一次启动时生效。离线时，DocCells 继续使用现有版本。</p>
+<h2 id="desinstaller">卸载</h2>
+<p>在 DocCells 窗口中，打开浏览器的 ⋮ 菜单，然后选择<strong>卸载 DocCells</strong>。在 Windows 中，也可以通过<strong>设置 › 应用</strong>卸载 DocCells。工作簿不受影响。</p>
+<h2 id="autres-navigateurs">在 Firefox 和 Safari 中</h2>
+<p>Firefox 不能安装 DocCells：只能在标签页中使用。Mac 上的 Safari 可以把它添加到程序坞（<strong>文件 › 添加到程序坞</strong>），在独立窗口中打开，但不能通过双击打开工作簿。</p>
+</main>
+</body>
+</html>

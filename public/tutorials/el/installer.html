@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/el.md: do not edit. -->
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Εγκατάσταση του DocCells — Εγχειρίδιο DocCells</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Εγκατάσταση του DocCells</h1>
+<p class="lead">Στο Chrome και στο Edge, σε macOS, Windows ή Linux, το DocCells εγκαθίσταται στον υπολογιστή ως εφαρμογή. Δεν χρειάζονται δικαιώματα διαχειριστή ούτε λήψη κάποιου προγράμματος.</p>
+<h2 id="installer">Εγκατάσταση</h2>
+<ol>
+<li>Ανοίξτε το DocCells στο Chrome ή στο Edge.</li>
+<li>Επιλέξτε <strong>Αρχείο › Εγκατάσταση του DocCells σε αυτόν τον υπολογιστή…</strong></li>
+<li>Επιβεβαιώστε με <strong>Εγκατάσταση</strong>: το DocCells ανοίγει αμέσως στο δικό του παράθυρο.</li>
+</ol>
+<p>Αυτή η επιλογή εμφανίζεται μόνο όταν το πρόγραμμα περιήγησης προτείνει την εγκατάσταση: όχι στο ήδη εγκατεστημένο DocCells, ούτε στο Firefox ή στο Safari. Το πρόγραμμα περιήγησης την προτείνει και με ένα εικονίδιο δεξιά στη γραμμή διευθύνσεων.</p>
+<h2 id="avantages">Τι κερδίζετε</h2>
+<ul>
+<li>Το DocCells έχει δικό του παράθυρο, χωρίς γραμμή διευθύνσεων και καρτέλες, και ανοίγει από το Dock, το μενού Έναρξη ή το μενού εφαρμογών, όπως ένα πρόγραμμα.</li>
+<li>Λειτουργεί χωρίς σύνδεση στο διαδίκτυο (<a href="#hors-ligne">Χωρίς σύνδεση</a>).</li>
+<li>Ένα διπλό κλικ σε βιβλίο <code>.dcls</code> το ανοίγει στο DocCells (<a href="#double-clic">Άνοιγμα βιβλίου με διπλό κλικ</a>).</li>
+</ul>
+<h2 id="hors-ligne">Χωρίς σύνδεση</h2>
+<p>Μετά από ένα πρώτο άνοιγμα με σύνδεση, το DocCells ανοίγει και λειτουργεί χωρίς σύνδεση: υπολογισμοί, άνοιγμα και αποθήκευση αρχείων στον υπολογιστή. Σύνδεση χρειάζονται μόνο τα βιβλία που ανοίγουν από σύνδεσμο (<a href="partager.html#url">κοινοποίηση</a>), το DocCells μέσα σε άλλη σελίδα (DocGeo…) και αυτό το εγχειρίδιο.</p>
+<h2 id="double-clic">Άνοιγμα βιβλίου με διπλό κλικ</h2>
+<p>Ένα διπλό κλικ σε αρχείο <code>.dcls</code> το εμφανίζει σε παράθυρο του DocCells, και το <kbd>Ctrl</kbd> <kbd>S</kbd> το αποθηκεύει στη θέση του. Κάθε αρχείο έχει το παράθυρό του.</p>
+<p>Και ένα αρχείο <code>.xlsx</code> ανοίγει στο DocCells: δεξί κλικ, <strong>Άνοιγμα με</strong>, DocCells. Για να ισχύει πάντα: σε Mac, στο Finder, <strong>Λήψη πληροφοριών › Άνοιγμα με</strong>, DocCells, και μετά <strong>Αλλαγή όλων</strong>· στα Windows, <strong>Άνοιγμα με › Επιλογή άλλης εφαρμογής</strong>, DocCells, <strong>Πάντα</strong>.</p>
+<h2 id="icones-mac">Εικονίδιο των .dcls σε Mac</h2>
+<p>Σε Mac, ένα βιβλίο <code>.dcls</code> έχει για εικονίδιο εκείνο του DocCells πάνω σε μια σελίδα, με την επέκταση σε γκρι. Για να έχει το δικό του εικονίδιο, ανοίξτε το Τερματικό (⌘ Διάστημα, μετά πληκτρολογήστε Τερματικό), επικολλήστε αυτή τη γραμμή και πατήστε Return.</p>
+<p>Η εντολή έπειτα επανεκκινεί το Finder για να εμφανίσει τα νέα εικονίδια: τα ανοιχτά παράθυρά του κλείνουν.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>Το εικονίδιο παραμένει μετά τις ενημερώσεις του προγράμματος περιήγησης. Η εντολή δημιουργεί μια μικρή εφαρμογή, το DocCells Types, που απλώς δηλώνει το εικονίδιο και δεν ανοίγει ποτέ. Τα <code>.xlsx</code> κρατούν το εικονίδιο του προγράμματος που τα ανοίγει· το macOS δεν επιτρέπει την αντικατάστασή του.</p>
+<p>Για να επιστρέψετε στα αρχικά εικονίδια, επικολλήστε αυτή τη γραμμή:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Εικονίδιο των .dcls στα Windows</h2>
+<p>Στα Windows, ένα βιβλίο που ανοίγει το DocCells έχει λευκό εικονίδιο. Για να έχει το δικό του εικονίδιο, ανοίξτε το PowerShell (μενού Έναρξη, μετά πληκτρολογήστε PowerShell), επικολλήστε αυτή τη γραμμή και πατήστε Enter. Η εντολή δεν ζητά τίποτα και δεν επανεκκινεί τον υπολογιστή.</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>Εκτελέστε την αφού εγκαταστήσετε το DocCells, και ξανά αν τα εικονίδια χαθούν μετά από ενημέρωση του προγράμματος περιήγησης. Εικονίδιο παίρνουν και τα <code>.xlsx</code> που ανοίγει το DocCells· όσα ανοίγει άλλο πρόγραμμα κρατούν το δικό τους. Αν τα <code>.dcls</code> δεν ανοίγουν ακόμη με το DocCells, η εντολή το επισημαίνει.</p>
+<p>Για να επιστρέψετε στα αρχικά εικονίδια, επικολλήστε αυτή τη γραμμή:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Εικονίδιο των .dcls στο Linux</h2>
+<p>Στο Linux, ένα βιβλίο <code>.dcls</code> έχει γενικό εικονίδιο. Για να έχει το δικό του εικονίδιο, ανοίξτε ένα τερματικό, επικολλήστε αυτή τη γραμμή και πατήστε Enter. Η εντολή δεν ζητά τίποτα και δεν επανεκκινεί τον υπολογιστή.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>Εκτελέστε την αφού εγκαταστήσετε το DocCells από το Chrome. Κλείστε και ανοίξτε ξανά τη διαχείριση αρχείων για να δείτε τα εικονίδια.</p>
+<p>Για να επιστρέψετε στα αρχικά εικονίδια, επικολλήστε αυτή τη γραμμή:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">Ενημερώσεις</h2>
+<p>Το DocCells ενημερώνεται μόνο του. Μια νέα έκδοση λαμβάνεται όταν ανοίγει το DocCells και χρησιμοποιείται από την επόμενη εκκίνηση, αφού κλείσουν όλα τα παράθυρά του. Χωρίς σύνδεση, το DocCells συνεχίζει με την έκδοση που έχει.</p>
+<h2 id="desinstaller">Απεγκατάσταση</h2>
+<p>Στο παράθυρο του DocCells, ανοίξτε το μενού ⋮ του προγράμματος περιήγησης και μετά <strong>Απεγκατάσταση DocCells</strong>. Στα Windows, το DocCells απεγκαθίσταται και από τις <strong>Ρυθμίσεις › Εφαρμογές</strong>. Τα βιβλία σας δεν επηρεάζονται.</p>
+<h2 id="autres-navigateurs">Στο Firefox και στο Safari</h2>
+<p>Το Firefox δεν εγκαθιστά το DocCells: χρησιμοποιείται σε καρτέλα. Το Safari σε Mac μπορεί να το βάλει στο Dock (<strong>Αρχείο › Προσθήκη στο Dock</strong>), σε δικό του παράθυρο, αλλά χωρίς το άνοιγμα βιβλίων με διπλό κλικ.</p>
+</main>
+</body>
+</html>

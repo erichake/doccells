@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./FileDropVeil.css";
 
-const isWorkbookFile = (file) => /\.xlsx$/i.test(file.name);
+const isWorkbookFile = (file) => /\.(dcls|xlsx)$/i.test(file.name);
 
 // A workbook file dropped on the page is handed to `onDropFile`, a veil showing
 // where it can be dropped. Other drops, of text into a cell, are left alone.

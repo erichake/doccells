@@ -5,7 +5,7 @@
 === index | 首頁
 # DocCells 使用手冊
 
-> DocCells 是在瀏覽器中使用的多語言試算表，無需安裝，無需帳戶。它可以開啟和儲存 Excel 活頁簿（.xlsx）。
+> DocCells 是在瀏覽器中使用的多語言試算表，無需安裝，無需帳戶。它自己的檔案 `.dcls` 非常小；它也可以開啟和儲存 Excel 活頁簿（.xlsx）。
 
 <div class="buttons"><a href="../../index.html?lang=zh-TW">開啟 DocCells</a></div>
 
@@ -20,11 +20,12 @@
 | 複製公式 | 拖曳選區的藍色控點，或 [[Ctrl+D]]（[填滿](selection.html#recopier)） |
 | 設定格式 | **%format%** 功能表或按鈕（[格式設定](mise-en-forme.html)） |
 | 繪製圖表 | 選擇資料，{chart}（[圖表](graphiques.html)） |
-| 儲存 | [[Ctrl+S]]：Excel 檔案（[開啟與儲存](demarrage.html)） |
+| 儲存 | [[Ctrl+S]]：`.dcls` 或 Excel 檔案（[開啟與儲存](demarrage.html)） |
 
 ## 目錄 {#sommaire}
 
 - [開啟與儲存](demarrage.html)：檔案、最近檔案、恢復、Google 試算表、語言。
+- [安裝 DocCells](installer.html)：安裝到電腦、離線使用、按兩下開啟。
 - [介面](interface.html)：功能表、按鈕、資料編輯列、標籤、縮放。
 - [輸入資料](saisie.html)，[選擇、複製、填滿](selection.html)。
 - [公式](formules.html)，[清單與複數](listes.html)，[已命名範圍](noms.html)，[工作表](feuilles.html)。
@@ -51,12 +52,13 @@ DocCells 開啟時是一個只有一張工作表的空活頁簿。要重新從�
 
 | 方式 | 效果 |
 | --- | --- |
-| {open}、**%file% › %open%**、[[Ctrl+O]] | 選擇計算機上的 `.xlsx` 檔案 |
+| {open}、**%file% › %open%**、[[Ctrl+O]] | 選擇電腦上的 `.dcls` 或 `.xlsx` 檔案 |
 | 將檔案拖到頁面上 | 遮罩提示放置位置；該活頁簿替換當前開啟的活頁簿 |
 | **%file% › %openRecent%** | 最近開啟或儲存的十個檔案（Chrome 和 Edge） |
+| 按兩下檔案 | 如果已[安裝](installer.html#double-clic) DocCells |
 | `?url=…` 連結 | 線上活頁簿或 Google 試算表（[共用](partager.html#url)） |
 
-只讀取 Excel `.xlsx` 格式。舊的 `.xls`、`.ods` 和 `.csv` 檔案需先轉換。從 Excel 檔案中保留的內容見[與 Excel 的相容性](excel.html)。
+DocCells 讀取自己的 `.dcls` 檔案和 Excel `.xlsx` 活頁簿。舊的 `.xls`、`.ods` 和 `.csv` 檔案需先轉換。從 Excel 檔案中保留的內容見[與 Excel 的相容性](excel.html)。
 
 warn: 開啟活頁簿會替換當前顯示的活頁簿：請先儲存更改。
 
@@ -71,7 +73,7 @@ warn: 開啟活頁簿會替換當前顯示的活頁簿：請先儲存更改。
 | 命令 | 效果 |
 | --- | --- |
 | {save}、**%file% › %save%**、[[Ctrl+S]] | 第一次詢問檔案位置；之後直接替換，不再詢問 |
-| **%file% › %saveAs%** | 選擇另一個檔案 |
+| **%file% › %saveAs%** | 選擇另一個檔案或另一種格式 |
 
 用 {open}、從最近檔案或透過拖放開啟的檔案會儲存回原處；瀏覽器會請求一次修改許可權。
 
@@ -79,7 +81,15 @@ warn: 開啟活頁簿會替換當前顯示的活頁簿：請先儲存更改。
 
 ### Firefox、Safari
 
-這些瀏覽器不允許寫入檔案。**%file% › %export%** 或 [[Ctrl+S]] 以當前活頁簿的名稱下載活頁簿。
+這些瀏覽器不允許寫入檔案。**%file% › %save%** 或 [[Ctrl+S]] 以當前活頁簿的名稱下載活頁簿；**%file% › %export%** 下載為 `.xlsx`。
+
+## .dcls 格式 {#dcls}
+
+新活頁簿儲存為 `.dcls`，即 DocCells 的格式。它保留活頁簿的全部內容，包括[清單](listes.html)和[連結](images-liens.html#liens)，而且檔案比 `.xlsx` 小得多：填滿的公式只寫一次，結果在開啟時重新計算。
+
+- 從 `.xlsx` 開啟的活頁簿仍儲存為 `.xlsx`。
+- 變更格式：**%file% › %saveAs%**，然後選擇檔案類型。
+- `.dcls` 只能在 DocCells 中開啟。要傳給使用 Excel 的人，請儲存為 `.xlsx`。
 
 ## 恢復未儲存的活頁簿 {#recuperer}
 
@@ -87,6 +97,7 @@ warn: 開啟活頁簿會替換當前顯示的活頁簿：請先儲存更改。
 
 - 儲存、匯出或開啟另一個活頁簿會清除該副本。
 - 忽略副本會將其永久刪除。
+- DocCells 的每個視窗或分頁都有自己的副本。
 - 僅當 DocCells 佔據整個頁面時才保留副本，嵌入其他頁面時不保留。
 
 ## 語言 {#langue}
@@ -94,6 +105,98 @@ warn: 開啟活頁簿會替換當前顯示的活頁簿：請先儲存更改。
 DocCells 在其介面的十二種語言中採用瀏覽器的語言：德語、俄語、法語、荷蘭語、葡萄牙語、西班牙語、希臘語、義大利語、印地語、英語、簡體中文和繁體中文。其他語言使用英語。位址中的 `?lang=zh-TW` 可指定語言。
 
 語言會改變功能表、函數名、小數分隔符、貨幣符號和日期顯示順序。儲存的檔案與語言無關：用法語編寫的活頁簿在德語介面中開啟時，公式顯示為德語。
+
+=== installer
+
+# 安裝 DocCells
+
+> 在 Chrome 和 Edge 中，無論是 macOS、Windows 還是 Linux，DocCells 都可以像應用程式一樣安裝到電腦上。既不需要管理員權限，也不需要下載任何軟體。
+
+## 安裝 {#installer}
+
+1. 在 Chrome 或 Edge 中開啟 DocCells。
+2. 選擇 **%file% › %install%**
+3. 按**安裝**確認：DocCells 會立即在自己的視窗中開啟。
+
+只有當瀏覽器提供安裝時才會出現此選單項目：已安裝的 DocCells 中不會出現，Firefox 和 Safari 中也不會出現。瀏覽器也會透過網址列右側的圖示提供安裝。
+
+## 安裝後的好處 {#avantages}
+
+- DocCells 擁有自己的視窗，沒有網址列和分頁，可以像一般軟體一樣從 Dock、開始選單或應用程式選單啟動。
+- 不需連網即可使用（[離線使用](#hors-ligne)）。
+- 按兩下 `.dcls` 活頁簿，即可在 DocCells 中開啟（[按兩下開啟活頁簿](#double-clic)）。
+
+## 離線使用 {#hors-ligne}
+
+第一次連網開啟之後，DocCells 不需連網即可開啟和使用：計算，以及在電腦上開啟和儲存檔案。只有透過連結開啟的活頁簿（[共用](partager.html#url)）、其他頁面中的 DocCells（DocGeo 等）和本手冊需要連網。
+
+## 按兩下開啟活頁簿 {#double-clic}
+
+按兩下 `.dcls` 檔案，即在 DocCells 視窗中顯示；[[Ctrl+S]] 將其儲存回原處。每個檔案有自己的視窗。
+
+`.xlsx` 檔案也可以在 DocCells 中開啟：按右鍵，**打開檔案的應用程式**（Windows：**開啟檔案**），選擇 DocCells。要一直如此：在 Mac 的 Finder 中，**取得資訊 › 打開檔案的應用程式**，選擇 DocCells，再按**全部更改**；在 Windows 中，**開啟檔案 › 選擇其他應用程式**，DocCells，**一律**。
+
+## Mac 上的 .dcls 圖示 {#icones-mac}
+
+在 Mac 上，`.dcls` 活頁簿的圖示是一頁紙上的 DocCells 圖示，副檔名以灰色顯示。要讓它擁有自己的圖示，請打開「終端機」（按 ⌘ 空白鍵，然後輸入「終端機」），貼上下面這行指令並按 Return 鍵。
+
+隨後此指令會重新啟動 Finder 以顯示新圖示：它開啟的視窗會關閉。
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh
+```
+
+瀏覽器更新後，此圖示仍會保留。此指令會建立一個小 App「DocCells Types」，它只宣告圖示，從不打開。`.xlsx` 檔案保留開啟它的軟體的圖示，macOS 不允許替換。
+
+要恢復原來的圖示，請貼上下面這行指令：
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall
+```
+
+## Windows 上的 .dcls 圖示 {#icones-windows}
+
+在 Windows 上，由 DocCells 開啟的活頁簿顯示為空白圖示。要讓它擁有自己的圖示，請開啟 PowerShell（在「開始」功能表中輸入 PowerShell），貼上下面這行指令並按 Enter 鍵。此指令不會要求輸入任何內容，也不會重新啟動電腦。
+
+```
+irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex
+```
+
+請在安裝 DocCells 之後執行它；如果瀏覽器更新後圖示消失，請再次執行。由 DocCells 開啟的 `.xlsx` 檔案也會得到圖示；由其他軟體開啟的保留原有圖示。如果 `.dcls` 還不是用 DocCells 開啟，指令會提示。
+
+要恢復原來的圖示，請貼上下面這行指令：
+
+```
+& ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall
+```
+
+## Linux 上的 .dcls 圖示 {#icones-linux}
+
+在 Linux 上，`.dcls` 活頁簿顯示為通用圖示。要讓它擁有自己的圖示，請開啟終端機，貼上下面這行指令並按 Enter 鍵。此指令不會要求輸入任何內容，也不會重新啟動電腦。
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh
+```
+
+請在透過 Chrome 安裝 DocCells 之後執行它。關閉並重新開啟檔案管理員即可看到圖示。
+
+要恢復原來的圖示，請貼上下面這行指令：
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall
+```
+
+## 更新 {#mises-a-jour}
+
+DocCells 會自動更新。新版本在 DocCells 開啟時下載，並在關閉其所有視窗後的下一次啟動時生效。離線時，DocCells 繼續使用現有版本。
+
+## 解除安裝 {#desinstaller}
+
+在 DocCells 視窗中，開啟瀏覽器的 ⋮ 選單，然後選擇**解除安裝 DocCells**。在 Windows 中，也可以透過**設定 › 應用程式**解除安裝 DocCells。活頁簿不受影響。
+
+## 在 Firefox 和 Safari 中 {#autres-navigateurs}
+
+Firefox 無法安裝 DocCells：只能在分頁中使用。Mac 上的 Safari 可以把它加入 Dock（**檔案 › 加入 Dock**），在獨立視窗中開啟，但無法按兩下開啟活頁簿。
 
 === interface
 # 介面
@@ -447,7 +550,7 @@ n:[[1, 2], [3, 4]]
 
 在 [DocGeo](docgeo.html) 中，這樣的一欄可以畫在圖形裡。
 
-note: 在 Excel 檔案中，清單儲存為文字，結果為清單的公式的值也是如此（[相容性](excel.html#listes)）。
+note: [`.dcls`](demarrage.html#dcls) 檔案保留清單。在 Excel 檔案中，清單儲存為文字，結果為清單的公式的值也是如此（[相容性](excel.html#listes)）。
 
 === noms
 # 已命名範圍
@@ -917,7 +1020,7 @@ tip: 要用日曆填寫一欄日期：選擇該欄並設定 **%fDate%** 格式�
 
 **%linkText%** 成為儲存格的內容，藍色帶下劃線。選中儲存格時，其下方出現 **%linkOpen%**。
 
-warn: 連結不儲存在 Excel 檔案中：只儲存其文字。
+warn: 連結不儲存在 Excel 檔案中：只儲存其文字。[`.dcls`](demarrage.html#dcls) 檔案保留連結。
 
 === impression
 # 列印
@@ -984,7 +1087,7 @@ note: 這是使用層面的保護，沒有密碼：用其他試算表開啟檔�
 
 ## 透過連結開啟活頁簿 {#url}
 
-`?url=` 後接線上 `.xlsx` 檔案的位址，即可在 DocCells 中開啟。
+`?url=` 後接線上 `.dcls` 或 `.xlsx` 檔案的位址，即可在 DocCells 中開啟。
 
 ```
 https://…/doccells/?url=https://example.org/marks.xlsx
@@ -1159,12 +1262,12 @@ DocCells 的自動完成和公式庫也列出了一些不計算的函數：它�
 | 按兩下日期 | [日曆](controles.html#calendrier) |
 | 按兩下標籤 | 重新命名工作表 |
 | 拖曳標籤 | 移動工作表 |
-| 放下 `.xlsx` 檔案 | 開啟 |
+| 放下 `.dcls` 或 `.xlsx` 檔案 | 開啟 |
 
 === excel
 # 與 Excel 的相容性
 
-> DocCells 讀寫 Excel `.xlsx` 格式。以下內容在讀寫兩個方向都會保留。
+> DocCells 讀寫 Excel `.xlsx` 格式。以下內容在讀寫兩個方向都會保留。要全部保留，請儲存為 [`.dcls`](demarrage.html#dcls)。
 
 ## 保留的內容 {#conserve}
 
@@ -1304,7 +1407,7 @@ DocCells 採用瀏覽器的語言。`?lang=zh-TW` 可指定語言（[語言](dem
 
 ### 連結不見了
 
-連結不儲存在 Excel 格式中（[不保留的內容](excel.html#perdu)）。
+連結不儲存在 Excel 格式中（[不保留的內容](excel.html#perdu)）。儲存為 [`.dcls`](demarrage.html#dcls) 則會保留。
 
 ## 學生 {#eleves}
 

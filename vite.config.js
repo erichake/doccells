@@ -1,4 +1,5 @@
-import { copyFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -25,9 +26,88 @@ const LOCAL_PHP_PORT = 8010;
 const DOCTOOLS_OUT_DIR = "../doctools_MAIN/public/apps/doccells";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+// Service worker de DocCells installée (INSTALLATION.md) : les fichiers dont
+// la page a besoin, mis en cache à son installation, sont ensuite servis
+// depuis ce cache, hors ligne aussi. Son nom vient de leur contenu : tout
+// build qui en change un change le worker, et la nouvelle version, dans son
+// propre cache, remplace l'ancienne une fois toutes les fenêtres fermées.
+const CACHED_FILES =
+  /^(assets\/.+|index\.html|empty\.xlsx|favicon\.png|icon_\w+\.png|doccells\.webmanifest)$/;
+
+const writeServiceWorker = (outDir) => {
+  const files = readdirSync(outDir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) =>
+      resolve(entry.parentPath, entry.name)
+        .slice(resolve(outDir).length + 1)
+        .replaceAll("\\", "/"),
+    )
+    .filter((file) => !/(^|\/)\./.test(file) && CACHED_FILES.test(file))
+    .sort();
+  const hash = createHash("sha256");
+  for (const file of files) hash.update(file).update(readFileSync(resolve(outDir, file)));
+  const cache = `doccells-${hash.digest("hex").slice(0, 12)}`;
+  writeFileSync(resolve(outDir, "sw.js"), serviceWorker(cache, files));
+};
+
+// Seuls les fichiers en cache reçoivent une réponse du worker, quelle que
+// soit leur requête (index.html?url=…) ; les autres sont laissés au réseau,
+// comme tout ce que demande une page qui intègre DocCells.
+// La page est d'abord demandée au réseau : un lancement en ligne ouvre la
+// version publiée, avec ses propres fichiers.
+const serviceWorker = (cache, files) => `
+const CACHE = ${JSON.stringify(cache)};
+const FILES = ${JSON.stringify(files)};
+const PATHS = new Set(FILES.map((file) => new URL(file, location).pathname));
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) =>
+      cache.addAll(FILES.map((file) => new Request(file, { cache: "reload" }))),
+    ),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => /^doccells-[0-9a-f]{12}$/.test(key) && key !== CACHE)
+          .map((key) => caches.delete(key)),
+      ),
+    ),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== "GET" || url.origin !== location.origin || !PATHS.has(url.pathname))
+    return;
+  // Page intégrée (DocGeo, DocTools) : le réseau seul, comme sans worker.
+  if (event.request.destination === "iframe") return;
+  const cached = () =>
+    caches
+      .match(event.request, { cacheName: CACHE, ignoreSearch: true })
+      .then((hit) => hit ?? fetch(event.request));
+  event.respondWith(
+    event.request.mode === "navigate"
+      ? fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(3000) })
+          .then((response) => (response.ok ? response : cached()))
+          .catch(cached)
+      : self.clients
+          .get(event.clientId)
+          .then((client) =>
+            client?.frameType === "nested" ? fetch(event.request) : cached(),
+          ),
+  );
+});
+`;
+
 export default defineConfig(({ mode }) => {
   const forDocTools = mode === "doctools";
   const buildDate = getBuildDate();
+  let outDir = "";
 
   return {
     base: forDocTools ? "./" : "/fortunesheet/",
@@ -115,6 +195,16 @@ export default defineConfig(({ mode }) => {
             resolve(__dirname, "index.php"),
             resolve(__dirname, DOCTOOLS_OUT_DIR, "index.php"),
           );
+        },
+      },
+      forDocTools && {
+        name: "doccells-service-worker",
+        apply: "build",
+        configResolved(config) {
+          outDir = resolve(config.root, config.build.outDir);
+        },
+        closeBundle() {
+          writeServiceWorker(outDir);
         },
       },
     ].filter(Boolean),

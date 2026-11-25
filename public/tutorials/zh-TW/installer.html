@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/zh-TW.md: do not edit. -->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>安裝 DocCells — DocCells 手冊</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>安裝 DocCells</h1>
+<p class="lead">在 Chrome 和 Edge 中，無論是 macOS、Windows 還是 Linux，DocCells 都可以像應用程式一樣安裝到電腦上。既不需要管理員權限，也不需要下載任何軟體。</p>
+<h2 id="installer">安裝</h2>
+<ol>
+<li>在 Chrome 或 Edge 中開啟 DocCells。</li>
+<li>選擇 <strong>檔案 › 在此電腦上安裝 DocCells…</strong></li>
+<li>按<strong>安裝</strong>確認：DocCells 會立即在自己的視窗中開啟。</li>
+</ol>
+<p>只有當瀏覽器提供安裝時才會出現此選單項目：已安裝的 DocCells 中不會出現，Firefox 和 Safari 中也不會出現。瀏覽器也會透過網址列右側的圖示提供安裝。</p>
+<h2 id="avantages">安裝後的好處</h2>
+<ul>
+<li>DocCells 擁有自己的視窗，沒有網址列和分頁，可以像一般軟體一樣從 Dock、開始選單或應用程式選單啟動。</li>
+<li>不需連網即可使用（<a href="#hors-ligne">離線使用</a>）。</li>
+<li>按兩下 <code>.dcls</code> 活頁簿，即可在 DocCells 中開啟（<a href="#double-clic">按兩下開啟活頁簿</a>）。</li>
+</ul>
+<h2 id="hors-ligne">離線使用</h2>
+<p>第一次連網開啟之後，DocCells 不需連網即可開啟和使用：計算，以及在電腦上開啟和儲存檔案。只有透過連結開啟的活頁簿（<a href="partager.html#url">共用</a>）、其他頁面中的 DocCells（DocGeo 等）和本手冊需要連網。</p>
+<h2 id="double-clic">按兩下開啟活頁簿</h2>
+<p>按兩下 <code>.dcls</code> 檔案，即在 DocCells 視窗中顯示；<kbd>Ctrl</kbd> <kbd>S</kbd> 將其儲存回原處。每個檔案有自己的視窗。</p>
+<p><code>.xlsx</code> 檔案也可以在 DocCells 中開啟：按右鍵，<strong>打開檔案的應用程式</strong>（Windows：<strong>開啟檔案</strong>），選擇 DocCells。要一直如此：在 Mac 的 Finder 中，<strong>取得資訊 › 打開檔案的應用程式</strong>，選擇 DocCells，再按<strong>全部更改</strong>；在 Windows 中，<strong>開啟檔案 › 選擇其他應用程式</strong>，DocCells，<strong>一律</strong>。</p>
+<h2 id="icones-mac">Mac 上的 .dcls 圖示</h2>
+<p>在 Mac 上，<code>.dcls</code> 活頁簿的圖示是一頁紙上的 DocCells 圖示，副檔名以灰色顯示。要讓它擁有自己的圖示，請打開「終端機」（按 ⌘ 空白鍵，然後輸入「終端機」），貼上下面這行指令並按 Return 鍵。</p>
+<p>隨後此指令會重新啟動 Finder 以顯示新圖示：它開啟的視窗會關閉。</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>瀏覽器更新後，此圖示仍會保留。此指令會建立一個小 App「DocCells Types」，它只宣告圖示，從不打開。<code>.xlsx</code> 檔案保留開啟它的軟體的圖示，macOS 不允許替換。</p>
+<p>要恢復原來的圖示，請貼上下面這行指令：</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Windows 上的 .dcls 圖示</h2>
+<p>在 Windows 上，由 DocCells 開啟的活頁簿顯示為空白圖示。要讓它擁有自己的圖示，請開啟 PowerShell（在「開始」功能表中輸入 PowerShell），貼上下面這行指令並按 Enter 鍵。此指令不會要求輸入任何內容，也不會重新啟動電腦。</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>請在安裝 DocCells 之後執行它；如果瀏覽器更新後圖示消失，請再次執行。由 DocCells 開啟的 <code>.xlsx</code> 檔案也會得到圖示；由其他軟體開啟的保留原有圖示。如果 <code>.dcls</code> 還不是用 DocCells 開啟，指令會提示。</p>
+<p>要恢復原來的圖示，請貼上下面這行指令：</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Linux 上的 .dcls 圖示</h2>
+<p>在 Linux 上，<code>.dcls</code> 活頁簿顯示為通用圖示。要讓它擁有自己的圖示，請開啟終端機，貼上下面這行指令並按 Enter 鍵。此指令不會要求輸入任何內容，也不會重新啟動電腦。</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>請在透過 Chrome 安裝 DocCells 之後執行它。關閉並重新開啟檔案管理員即可看到圖示。</p>
+<p>要恢復原來的圖示，請貼上下面這行指令：</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">更新</h2>
+<p>DocCells 會自動更新。新版本在 DocCells 開啟時下載，並在關閉其所有視窗後的下一次啟動時生效。離線時，DocCells 繼續使用現有版本。</p>
+<h2 id="desinstaller">解除安裝</h2>
+<p>在 DocCells 視窗中，開啟瀏覽器的 ⋮ 選單，然後選擇<strong>解除安裝 DocCells</strong>。在 Windows 中，也可以透過<strong>設定 › 應用程式</strong>解除安裝 DocCells。活頁簿不受影響。</p>
+<h2 id="autres-navigateurs">在 Firefox 和 Safari 中</h2>
+<p>Firefox 無法安裝 DocCells：只能在分頁中使用。Mac 上的 Safari 可以把它加入 Dock（<strong>檔案 › 加入 Dock</strong>），在獨立視窗中開啟，但無法按兩下開啟活頁簿。</p>
+</main>
+</body>
+</html>

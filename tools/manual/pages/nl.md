@@ -5,7 +5,7 @@
 === index | Startpagina
 # Gebruikershandleiding van DocCells
 
-> DocCells is een meertalig rekenblad in de browser, zonder installatie of account. Het opent en bewaart Excel-werkmappen (.xlsx).
+> DocCells is een meertalig rekenblad in de browser, zonder installatie of account. Zijn eigen bestanden, `.dcls`, zijn heel klein; het opent en bewaart ook Excel-werkmappen (.xlsx).
 
 <div class="buttons"><a href="../../index.html?lang=nl">DocCells openen</a></div>
 
@@ -20,11 +20,12 @@
 | Een formule kopiëren | de blauwe greep van de selectie slepen, of [[Ctrl+D]] ([doorvoeren](selection.html#recopier)) |
 | Opmaken | menu **%format%**, of de knoppen ([opmaak](mise-en-forme.html)) |
 | Een grafiek tekenen | de gegevens selecteren, {chart} ([grafieken](graphiques.html)) |
-| Opslaan | [[Ctrl+S]]: een Excel-bestand ([openen en opslaan](demarrage.html)) |
+| Opslaan | [[Ctrl+S]]: een `.dcls`- of Excel-bestand ([openen en opslaan](demarrage.html)) |
 
 ## Inhoud {#sommaire}
 
 - [Openen en opslaan](demarrage.html): bestanden, recente bestanden, herstel, Google Sheets, taal.
+- [DocCells installeren](installer.html): op de computer, zonder verbinding, openen met een dubbelklik.
 - [De interface](interface.html): menu’s, knoppen, formulebalk, tabbladen, zoom.
 - [Gegevens invoeren](saisie.html), [selecteren, kopiëren, doorvoeren](selection.html).
 - [Formules](formules.html), [lijsten en complexe getallen](listes.html), [benoemde bereiken](noms.html), [werkbladen](feuilles.html).
@@ -51,12 +52,13 @@ DocCells opent met een lege werkmap van één blad. Om opnieuw met een lege werk
 
 | Manier | Effect |
 | --- | --- |
-| {open}, **%file% › %open%**, [[Ctrl+O]] | een `.xlsx`-bestand van de computer kiezen |
+| {open}, **%file% › %open%**, [[Ctrl+O]] | een `.dcls`- of `.xlsx`-bestand van de computer kiezen |
 | Het bestand naar de pagina slepen | een sluier toont waar het neer te zetten; de werkmap vervangt de geopende |
 | **%file% › %openRecent%** | de laatste tien geopende of opgeslagen bestanden (Chrome en Edge) |
+| Dubbelklikken op een bestand | als DocCells [geïnstalleerd](installer.html#double-clic) is |
 | Een link `?url=…` | een werkmap op internet of een Google Sheet ([delen](partager.html#url)) |
 
-Alleen het Excel-formaat `.xlsx` wordt gelezen. Oude `.xls`-, `.ods`- en `.csv`-bestanden eerst omzetten. Wat van een Excel-bestand behouden blijft, staat in [Compatibiliteit met Excel](excel.html).
+DocCells leest zijn eigen bestanden, `.dcls`, en Excel-werkmappen `.xlsx`. Oude `.xls`-, `.ods`- en `.csv`-bestanden eerst omzetten. Wat van een Excel-bestand behouden blijft, staat in [Compatibiliteit met Excel](excel.html).
 
 warn: Een werkmap openen vervangt de getoonde: sla eerst de wijzigingen op.
 
@@ -71,7 +73,7 @@ De browser kan opnieuw toestemming vragen om het bestand te lezen. Een verplaats
 | Opdracht | Effect |
 | --- | --- |
 | {save}, **%file% › %save%**, [[Ctrl+S]] | vraagt de eerste keer waar het bestand moet komen; vervangt het daarna zonder vragen |
-| **%file% › %saveAs%** | een ander bestand kiezen |
+| **%file% › %saveAs%** | een ander bestand of een ander formaat kiezen |
 
 Een bestand dat met {open}, uit de lijst of door neerzetten is geopend, wordt op zijn plaats opgeslagen; de browser vraagt één keer toestemming om het te wijzigen.
 
@@ -79,7 +81,15 @@ De naam van de werkmap staat aan het eind van de menubalk. Een rode stip wijst o
 
 ### Firefox, Safari
 
-Deze browsers laten niet toe in een bestand te schrijven. **%file% › %export%** of [[Ctrl+S]] downloadt de werkmap, onder de naam van de geopende werkmap.
+Deze browsers laten niet toe in een bestand te schrijven. **%file% › %save%** of [[Ctrl+S]] downloadt de werkmap, onder de naam van de geopende werkmap; **%file% › %export%** downloadt ze als `.xlsx`.
+
+## Het formaat .dcls {#dcls}
+
+Een nieuwe werkmap wordt opgeslagen als `.dcls`, het formaat van DocCells. Het bewaart de hele inhoud van de werkmap, ook [lijsten](listes.html) en [links](images-liens.html#liens), en het bestand is veel kleiner dan een `.xlsx`: een doorgevoerde formule staat er maar één keer in, en de resultaten worden bij het openen herberekend.
+
+- Een werkmap die uit een `.xlsx` is geopend, wordt verder als `.xlsx` opgeslagen.
+- Van formaat veranderen: **%file% › %saveAs%**, dan het bestandstype kiezen.
+- Een `.dcls` opent alleen in DocCells. Voor iemand die Excel gebruikt, als `.xlsx` opslaan.
 
 ## Een niet-opgeslagen werkmap herstellen {#recuperer}
 
@@ -87,6 +97,7 @@ Zolang er niet-opgeslagen wijzigingen zijn, bewaart DocCells een kopie in de bro
 
 - Opslaan, exporteren of een andere werkmap openen wist deze kopie.
 - De kopie negeren verwijdert ze definitief.
+- Elk venster of tabblad van DocCells heeft zijn eigen kopie.
 - De kopie wordt alleen gemaakt als DocCells de hele pagina inneemt, niet als het in een andere is ingesloten.
 
 ## Taal {#langue}
@@ -94,6 +105,98 @@ Zolang er niet-opgeslagen wijzigingen zijn, bewaart DocCells een kopie in de bro
 DocCells neemt de taal van de browser onder de twaalf van zijn interface: Chinees (vereenvoudigd en traditioneel), Duits, Engels, Frans, Grieks, Hindi, Italiaans, Nederlands, Portugees, Russisch, Spaans. Voor de andere geldt Engels. `?lang=nl` in het adres legt een taal op.
 
 De taal verandert de menu’s, de functienamen, het decimaalteken, het valutasymbool en de volgorde van getoonde datums. Het opgeslagen bestand hangt er niet van af: een in het Frans geschreven werkmap opent in het Duits met Duitse formules.
+
+=== installer
+
+# DocCells installeren
+
+> In Chrome en Edge, op macOS, Windows of Linux, wordt DocCells als een app op de computer geïnstalleerd. Daarvoor zijn geen beheerdersrechten en geen download nodig.
+
+## Installeren {#installer}
+
+1. DocCells openen in Chrome of Edge.
+2. **%file% › %install%** kiezen.
+3. Bevestig met **Installeren**: DocCells opent meteen in een eigen venster.
+
+Dit item verschijnt alleen als de browser de installatie aanbiedt: niet in het al geïnstalleerde DocCells, niet in Firefox of Safari. De browser biedt de installatie ook aan via een pictogram rechts in de adresbalk.
+
+## Wat je ermee wint {#avantages}
+
+- DocCells heeft een eigen venster, zonder adresbalk of tabbladen, en start vanuit het Dock, het menu Start of het programmamenu, zoals een programma.
+- Het werkt zonder internetverbinding ([Zonder verbinding](#hors-ligne)).
+- Dubbelklikken op een `.dcls`-werkmap opent die in DocCells ([Een werkmap openen met een dubbelklik](#double-clic)).
+
+## Zonder verbinding {#hors-ligne}
+
+Na een eerste keer online openen, start en werkt DocCells zonder verbinding: rekenen, bestanden op de computer openen en opslaan. Alleen werkmappen die via een link geopend worden ([delen](partager.html#url)), DocCells in een andere pagina (DocGeo…) en deze handleiding hebben een verbinding nodig.
+
+## Een werkmap openen met een dubbelklik {#double-clic}
+
+Een dubbelklik op een `.dcls`-bestand toont het in een DocCells-venster, en [[Ctrl+S]] bewaart het op zijn plaats. Elk bestand heeft een eigen venster.
+
+Ook een `.xlsx`-bestand opent in DocCells: rechtsklik, **Open met**, DocCells. Om dat altijd zo te doen: op een Mac, in de Finder, **Toon info › Open met**, DocCells, en dan **Wijzig alle**; in Windows, **Openen met › Een andere app kiezen**, DocCells, **Altijd**.
+
+## Pictogram van .dcls-bestanden op een Mac {#icones-mac}
+
+Op een Mac heeft een `.dcls`-werkmap als pictogram dat van DocCells op een blad, met de extensie in grijs. Om ze een eigen pictogram te geven, Terminal openen (⌘ Spatie, dan Terminal typen), deze regel plakken en op Return drukken.
+
+Het commando start daarna de Finder opnieuw om de nieuwe pictogrammen te tonen: zijn open vensters worden gesloten.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh
+```
+
+Dit pictogram blijft na updates van de browser. Het commando maakt een kleine app, DocCells Types, die alleen het pictogram opgeeft en nooit wordt geopend. `.xlsx`-bestanden houden het pictogram van het programma dat ze opent; macOS laat dat niet vervangen.
+
+Om terug te gaan naar de oorspronkelijke pictogrammen, plak je deze regel:
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall
+```
+
+## Pictogram van .dcls-bestanden in Windows {#icones-windows}
+
+In Windows heeft een werkmap die DocCells opent een blanco pictogram. Om ze een eigen pictogram te geven, PowerShell openen (menu Start, dan PowerShell typen), deze regel plakken en op Enter drukken. Het commando vraagt niets en start de computer niet opnieuw op.
+
+```
+irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex
+```
+
+Uitvoeren na de installatie van DocCells, en opnieuw als de pictogrammen na een update van de browser verdwijnen. Ook `.xlsx`-bestanden die DocCells opent, krijgen een pictogram; die van een ander programma houden het hunne. Openen `.dcls`-bestanden nog niet met DocCells, dan meldt het commando dat.
+
+Om terug te gaan naar de oorspronkelijke pictogrammen, plak je deze regel:
+
+```
+& ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall
+```
+
+## Pictogram van .dcls-bestanden in Linux {#icones-linux}
+
+In Linux heeft een `.dcls`-werkmap een algemeen pictogram. Om ze een eigen pictogram te geven, een terminal openen, deze regel plakken en op Enter drukken. Het commando vraagt niets en start de computer niet opnieuw op.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh
+```
+
+Voer het uit nadat je DocCells vanuit Chrome hebt geïnstalleerd. Sluit het bestandsbeheer en open het opnieuw om de pictogrammen te zien.
+
+Om terug te gaan naar de oorspronkelijke pictogrammen, plak je deze regel:
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall
+```
+
+## Updates {#mises-a-jour}
+
+DocCells werkt zichzelf bij. Een nieuwe versie wordt gedownload wanneer DocCells opent en wordt gebruikt vanaf de volgende start, als alle vensters gesloten zijn geweest. Zonder verbinding werkt DocCells verder met de versie die het heeft.
+
+## Verwijderen {#desinstaller}
+
+Open in het DocCells-venster het browsermenu ⋮ en kies **DocCells verwijderen**. In Windows kun je DocCells ook verwijderen via **Instellingen › Apps**. De werkmappen blijven onaangeroerd.
+
+## In Firefox en Safari {#autres-navigateurs}
+
+Firefox installeert DocCells niet: het wordt in een tabblad gebruikt. Safari op een Mac kan het in het Dock zetten (**Archief › Voeg toe aan Dock**), in een eigen venster, maar zonder werkmappen te openen met een dubbelklik.
 
 === interface
 # De interface
@@ -448,7 +551,7 @@ De baan van 0 onder *z* ↦ *z*² + *c*: A1 bevat *c*, A2 `n:[0, 0]`, A3 de form
 
 In [DocGeo](docgeo.html) wordt zo’n kolom in de figuur getekend.
 
-note: In een Excel-bestand wordt een lijst als tekst opgeslagen, en ook de waarde van een formule die een lijst geeft ([compatibiliteit](excel.html#listes)).
+note: Een [`.dcls`](demarrage.html#dcls)-bestand bewaart lijsten. In een Excel-bestand wordt een lijst als tekst opgeslagen, en ook de waarde van een formule die een lijst geeft ([compatibiliteit](excel.html#listes)).
 
 === noms
 # Benoemde bereiken
@@ -918,7 +1021,7 @@ Een cel selecteren, rechtsklikken › **%link%**.
 
 **%linkText%** wordt de inhoud van de cel, blauw en onderstreept. Is de cel geselecteerd, dan verschijnt **%linkOpen%** eronder.
 
-warn: Links worden niet in het Excel-bestand opgeslagen: alleen hun tekst.
+warn: Links worden niet in een Excel-bestand opgeslagen: alleen hun tekst. Een [`.dcls`](demarrage.html#dcls)-bestand bewaart ze.
 
 === impression
 # Afdrukken
@@ -985,7 +1088,7 @@ note: Het is een gebruiksbeveiliging, zonder wachtwoord: wie het bestand in een 
 
 ## Een werkmap via een link {#url}
 
-`?url=` gevolgd door het adres van een `.xlsx`-bestand op internet opent het in DocCells.
+`?url=` gevolgd door het adres van een `.dcls`- of `.xlsx`-bestand op internet opent het in DocCells.
 
 ```
 https://…/doccells/?url=https://voorbeeld.org/cijfers.xlsx
@@ -1160,12 +1263,12 @@ Het aanvullen en de bibliotheek van DocCells noemen ook functies die niet bereke
 | dubbelklikken op een datum | [kalender](controles.html#calendrier) |
 | dubbelklikken op een tab | het blad hernoemen |
 | een tab slepen | het blad verplaatsen |
-| een `.xlsx`-bestand neerzetten | het openen |
+| een `.dcls`- of `.xlsx`-bestand neerzetten | het openen |
 
 === excel
 # Compatibiliteit met Excel
 
-> DocCells leest en schrijft het Excel-formaat `.xlsx`. Het volgende blijft behouden, in beide richtingen.
+> DocCells leest en schrijft het Excel-formaat `.xlsx`. Het volgende blijft behouden, in beide richtingen. Om niets te verliezen, opslaan als [`.dcls`](demarrage.html#dcls).
 
 ## Wat behouden blijft {#conserve}
 
@@ -1305,7 +1408,7 @@ De site van het bestand weigert misschien lezen door andere sites. Een Google Sh
 
 ### Mijn links zijn verdwenen
 
-Ze worden niet in het Excel-formaat opgeslagen ([wat niet behouden blijft](excel.html#perdu)).
+Ze worden niet in het Excel-formaat opgeslagen ([wat niet behouden blijft](excel.html#perdu)). Als [`.dcls`](demarrage.html#dcls) opgeslagen blijven ze behouden.
 
 ## Leerlingen {#eleves}
 

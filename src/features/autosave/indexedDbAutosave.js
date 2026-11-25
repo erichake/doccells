@@ -4,7 +4,31 @@ import {
 } from "../persistence/indexedDbDatabase.js";
 import { getFormulaDisplayValue } from "../workbook/excelDateFormulaUtils.js";
 
-const SNAPSHOT_KEY = "current-session";
+// Une copie par fenêtre. Chaque fenêtre tient un verrou à son nom : une copie
+// dont le verrou n'est plus tenu est celle d'une fenêtre fermée. Sans verrous
+// (page non sécurisée), toute copie est celle d'une autre session.
+const LOCK_PREFIX = "doccells-recovery-";
+const SNAPSHOT_KEY =
+  globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+
+// À appeler une fois, dans une fenêtre qui enregistre.
+export const holdRecoveryLock = () => {
+  globalThis.navigator?.locks
+    ?.request(LOCK_PREFIX + SNAPSHOT_KEY, () => new Promise(() => {}))
+    .catch(() => {});
+};
+
+const openWindowKeys = async () => {
+  const locks = await globalThis.navigator?.locks?.query?.();
+  return new Set(
+    (locks?.held ?? [])
+      .filter(({ name }) => name.startsWith(LOCK_PREFIX))
+      .map(({ name }) => name.slice(LOCK_PREFIX.length)),
+  );
+};
+
+const deleteSnapshot = (key) =>
+  runStoreRequest(RECOVERY_STORE_NAME, "readwrite", (store) => store.delete(key));
 
 export const AUTOSAVE_DEBOUNCE_MS = 800;
 
@@ -125,31 +149,38 @@ export const prepareSheetsForRecovery = (sheets) =>
     return preparedSheet;
   });
 
+const isRecoverable = (snapshot) =>
+  snapshot?.version === 1 &&
+  Number.isFinite(snapshot.savedAt) &&
+  Array.isArray(snapshot.sheets) &&
+  snapshot.sheets.length > 0 &&
+  hasMeaningfulRecoveryContent(snapshot.sheets);
+
+// La copie la plus récente d'une fenêtre fermée, avec sa clé.
 export const getRecoverySnapshot = async () => {
-  const snapshot = await runStoreRequest(RECOVERY_STORE_NAME, "readonly", (store) =>
-    store.get(SNAPSHOT_KEY),
+  const keys = await runStoreRequest(RECOVERY_STORE_NAME, "readonly", (store) =>
+    store.getAllKeys(),
   );
-
-  if (
-    snapshot?.version !== 1 ||
-    !Number.isFinite(snapshot.savedAt) ||
-    !Array.isArray(snapshot.sheets) ||
-    snapshot.sheets.length === 0
-  ) {
-    if (snapshot) await deleteRecoverySnapshot();
-    return null;
+  const open = await openWindowKeys();
+  let latest = null;
+  for (const key of keys) {
+    if (open.has(key) || key === SNAPSHOT_KEY) continue;
+    const snapshot = await runStoreRequest(RECOVERY_STORE_NAME, "readonly", (store) =>
+      store.get(key),
+    );
+    if (!isRecoverable(snapshot)) await deleteSnapshot(key);
+    else if (!latest || snapshot.savedAt > latest.savedAt) latest = { ...snapshot, key };
   }
-
-  if (!hasMeaningfulRecoveryContent(snapshot.sheets)) {
-    await deleteRecoverySnapshot();
-    return null;
-  }
-
-  return {
-    ...snapshot,
-    sheets: prepareSheetsForRecovery(snapshot.sheets),
-  };
+  return latest && { ...latest, sheets: prepareSheetsForRecovery(latest.sheets) };
 };
+
+// La copie restaurée devient celle de cette fenêtre.
+export const adoptRecoverySnapshot = async (snapshot) => {
+  await saveRecoverySnapshot(snapshot.sheets, snapshot);
+  await deleteSnapshot(snapshot.key);
+};
+
+export const discardRecoverySnapshot = (snapshot) => deleteSnapshot(snapshot.key);
 
 export const saveRecoverySnapshot = (sheets, { documentName } = {}) => {
   if (!Array.isArray(sheets) || sheets.length === 0) {
@@ -173,7 +204,4 @@ export const saveRecoverySnapshot = (sheets, { documentName } = {}) => {
   );
 };
 
-export const deleteRecoverySnapshot = () =>
-  runStoreRequest(RECOVERY_STORE_NAME, "readwrite", (store) =>
-    store.delete(SNAPSHOT_KEY),
-  );
+export const deleteRecoverySnapshot = () => deleteSnapshot(SNAPSHOT_KEY);

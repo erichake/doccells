@@ -134,9 +134,13 @@ export const StandaloneMenuBar = ({
   supportsNativeFileSave,
   onOpenDocument,
   onSaveDocument,
-  onSaveDocumentAs,
+  onSaveDocumentAsDcls,
+  onSaveDocumentAsXlsx,
+  onDownloadDocument,
   onExportDocument,
   onPrintDocument,
+  canInstall,
+  onInstall,
   recentFiles,
   onOpenRecentFile,
   onClearRecentFiles,
@@ -240,7 +244,7 @@ export const StandaloneMenuBar = ({
         : {
             o: onOpenDocument,
             p: onPrintDocument,
-            s: supportsNativeFileSave ? onSaveDocument : onExportDocument,
+            s: supportsNativeFileSave ? onSaveDocument : onDownloadDocument,
           };
       const commandByKey = {
         ...fileCommands,
@@ -278,7 +282,7 @@ export const StandaloneMenuBar = ({
     isProtected,
     isStandalone,
     onRequestSave,
-    onExportDocument,
+    onDownloadDocument,
     onOpenDocument,
     onPrintDocument,
     onSaveDocument,
@@ -292,7 +296,7 @@ export const StandaloneMenuBar = ({
       {
         id: "file",
         label: texts.roots.file,
-        items: supportsNativeFileSave
+        items: (supportsNativeFileSave
           ? [
               { icon: "folder", label: texts.items.open, shortcut: "⌘O", command: onOpenDocument },
               recentFiles.length > 0
@@ -322,16 +326,38 @@ export const StandaloneMenuBar = ({
                   },
               "divider",
               { icon: "download", label: texts.items.save, shortcut: "⌘S", command: onSaveDocument },
-              { icon: "download", label: texts.items.saveAs, command: onSaveDocumentAs },
+              {
+                icon: "download",
+                label: texts.items.saveAs,
+                items: [
+                  {
+                    icon: "file",
+                    label: `${texts.items.dclsFile} (.dcls)…`,
+                    command: onSaveDocumentAsDcls,
+                  },
+                  {
+                    icon: "file",
+                    label: `${texts.items.xlsxFile} (.xlsx)…`,
+                    command: onSaveDocumentAsXlsx,
+                  },
+                ],
+              },
               "divider",
               { icon: "print", label: texts.items.print, shortcut: "⌘P", command: onPrintDocument },
             ]
           : [
               { icon: "folder", label: texts.items.open, shortcut: "⌘O", command: onOpenDocument },
+              "divider",
+              { icon: "download", label: texts.items.save, shortcut: "⌘S", command: onDownloadDocument },
               { icon: "download", label: texts.items.export, command: onExportDocument },
               "divider",
               { icon: "print", label: texts.items.print, shortcut: "⌘P", command: onPrintDocument },
-            ],
+            ]
+        ).concat(
+          canInstall
+            ? ["divider", { icon: "install", label: texts.items.install, command: onInstall }]
+            : [],
+        ),
       },
       {
         id: "edit",
@@ -654,13 +680,17 @@ export const StandaloneMenuBar = ({
       onOpenAlternatingColorsDialog,
       onInsertCheckbox,
       onOpenDropdownDialog,
+      canInstall,
+      onInstall,
+      onDownloadDocument,
       onExportDocument,
       onClearRecentFiles,
       onOpenDocument,
       onOpenRecentFile,
       onPrintDocument,
       onSaveDocument,
-      onSaveDocumentAs,
+      onSaveDocumentAsDcls,
+      onSaveDocumentAsXlsx,
       recentFiles,
       supportsNativeFileSave,
       texts,
@@ -833,6 +863,13 @@ const icons = {
       <path d="M12 4.75v9.5" />
       <path d="m8.5 11 3.5 3.5 3.5-3.5" />
       <path d="M5.5 18.75h13" />
+    </svg>
+  ),
+  install: (
+    <svg viewBox="0 0 24 24">
+      <path d="M12 6.5v6" />
+      <path d="m9.5 10.25 2.5 2.5 2.5-2.5" />
+      <path d="M14 4.75h4.25a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H5.75a1 1 0 0 1-1-1v-9.5a1 1 0 0 1 1-1H10M9 19.25h6" />
     </svg>
   ),
   print: (

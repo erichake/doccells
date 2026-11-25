@@ -15,7 +15,7 @@ const FALLBACK_TEXTS = {
   export: "Export",
   print: "Print…",
   save: "Save",
-  saveAs: "Save as...",
+  saveAs: "Save as",
   untitled: "Untitled",
   unsavedChanges: "Unsaved changes",
   show: "Show",
@@ -31,18 +31,18 @@ const FALLBACK_TEXTS = {
 };
 
 const TRANSLATED_DOCUMENT = {
-  "zh-CN": { save: "保存", saveAs: "另存为...", untitled: "无标题", unsavedChanges: "未保存的更改", openRecent: "打开最近的文件", clearRecentFiles: "清除列表" },
-  "zh-TW": { save: "儲存", saveAs: "另存新檔...", untitled: "未命名", unsavedChanges: "未儲存的變更", openRecent: "開啟最近的檔案", clearRecentFiles: "清除清單" },
-  en: { save: "Save", saveAs: "Save as...", untitled: "Untitled", unsavedChanges: "Unsaved changes", openRecent: "Open recent file", clearRecentFiles: "Clear list" },
-  "fr-FR": { save: "Enregistrer", saveAs: "Enregistrer sous...", untitled: "Sans titre", unsavedChanges: "Modifications non enregistrées", openRecent: "Ouvrir un fichier récent", clearRecentFiles: "Effacer la liste" },
-  "es-ES": { save: "Guardar", saveAs: "Guardar como...", untitled: "Sin título", unsavedChanges: "Cambios sin guardar", openRecent: "Abrir un archivo reciente", clearRecentFiles: "Borrar la lista" },
-  hi: { save: "सहेजें", saveAs: "इस रूप में सहेजें...", untitled: "शीर्षकहीन", unsavedChanges: "सहेजे नहीं गए बदलाव", openRecent: "हाल की फ़ाइल खोलें", clearRecentFiles: "सूची साफ़ करें" },
-  ru: { save: "Сохранить", saveAs: "Сохранить как...", untitled: "Без названия", unsavedChanges: "Несохранённые изменения", openRecent: "Открыть недавний файл", clearRecentFiles: "Очистить список" },
-  pt: { save: "Guardar", saveAs: "Guardar como...", untitled: "Sem título", unsavedChanges: "Alterações não guardadas", openRecent: "Abrir ficheiro recente", clearRecentFiles: "Limpar lista" },
-  de: { save: "Speichern", saveAs: "Speichern unter...", untitled: "Unbenannt", unsavedChanges: "Nicht gespeicherte Änderungen", openRecent: "Zuletzt verwendete Datei öffnen", clearRecentFiles: "Liste leeren" },
-  el: { save: "Αποθήκευση", saveAs: "Αποθήκευση ως...", untitled: "Χωρίς τίτλο", unsavedChanges: "Μη αποθηκευμένες αλλαγές", openRecent: "Άνοιγμα πρόσφατου αρχείου", clearRecentFiles: "Εκκαθάριση λίστας" },
-  it: { save: "Salva", saveAs: "Salva con nome...", untitled: "Senza titolo", unsavedChanges: "Modifiche non salvate", openRecent: "Apri un file recente", clearRecentFiles: "Cancella elenco" },
-  nl: { save: "Opslaan", saveAs: "Opslaan als...", untitled: "Naamloos", unsavedChanges: "Niet-opgeslagen wijzigingen", openRecent: "Recent bestand openen", clearRecentFiles: "Lijst wissen" },
+  "zh-CN": { save: "保存", saveAs: "另存为", untitled: "无标题", unsavedChanges: "未保存的更改", openRecent: "打开最近的文件", clearRecentFiles: "清除列表" },
+  "zh-TW": { save: "儲存", saveAs: "另存新檔", untitled: "未命名", unsavedChanges: "未儲存的變更", openRecent: "開啟最近的檔案", clearRecentFiles: "清除清單" },
+  en: { save: "Save", saveAs: "Save as", untitled: "Untitled", unsavedChanges: "Unsaved changes", openRecent: "Open recent file", clearRecentFiles: "Clear list" },
+  "fr-FR": { save: "Enregistrer", saveAs: "Enregistrer sous", untitled: "Sans titre", unsavedChanges: "Modifications non enregistrées", openRecent: "Ouvrir un fichier récent", clearRecentFiles: "Effacer la liste" },
+  "es-ES": { save: "Guardar", saveAs: "Guardar como", untitled: "Sin título", unsavedChanges: "Cambios sin guardar", openRecent: "Abrir un archivo reciente", clearRecentFiles: "Borrar la lista" },
+  hi: { save: "सहेजें", saveAs: "इस रूप में सहेजें", untitled: "शीर्षकहीन", unsavedChanges: "सहेजे नहीं गए बदलाव", openRecent: "हाल की फ़ाइल खोलें", clearRecentFiles: "सूची साफ़ करें" },
+  ru: { save: "Сохранить", saveAs: "Сохранить как", untitled: "Без названия", unsavedChanges: "Несохранённые изменения", openRecent: "Открыть недавний файл", clearRecentFiles: "Очистить список" },
+  pt: { save: "Guardar", saveAs: "Guardar como", untitled: "Sem título", unsavedChanges: "Alterações não guardadas", openRecent: "Abrir ficheiro recente", clearRecentFiles: "Limpar lista" },
+  de: { save: "Speichern", saveAs: "Speichern unter", untitled: "Unbenannt", unsavedChanges: "Nicht gespeicherte Änderungen", openRecent: "Zuletzt verwendete Datei öffnen", clearRecentFiles: "Liste leeren" },
+  el: { save: "Αποθήκευση", saveAs: "Αποθήκευση ως", untitled: "Χωρίς τίτλο", unsavedChanges: "Μη αποθηκευμένες αλλαγές", openRecent: "Άνοιγμα πρόσφατου αρχείου", clearRecentFiles: "Εκκαθάριση λίστας" },
+  it: { save: "Salva", saveAs: "Salva con nome", untitled: "Senza titolo", unsavedChanges: "Modifiche non salvate", openRecent: "Apri un file recente", clearRecentFiles: "Cancella elenco" },
+  nl: { save: "Opslaan", saveAs: "Opslaan als", untitled: "Naamloos", unsavedChanges: "Niet-opgeslagen wijzigingen", openRecent: "Recent bestand openen", clearRecentFiles: "Lijst wissen" },
 };
 
 const TRANSLATED_FILL = {
@@ -58,6 +58,21 @@ const TRANSLATED_FILL = {
   el: { fillDown: "Συμπλήρωση προς τα κάτω", fillRight: "Συμπλήρωση προς τα δεξιά" },
   it: { fillDown: "Riempi in basso", fillRight: "Riempi a destra" },
   nl: { fillDown: "Omlaag doorvoeren", fillRight: "Rechts doorvoeren" },
+};
+
+const TRANSLATED_FILES = {
+  "zh-CN": { install: "在此电脑上安装 DocCells…", dclsFile: "DocCells 工作簿", xlsxFile: "Excel 工作簿", workbookFiles: "工作簿" },
+  "zh-TW": { install: "在此電腦上安裝 DocCells…", dclsFile: "DocCells 活頁簿", xlsxFile: "Excel 活頁簿", workbookFiles: "活頁簿" },
+  en: { install: "Install DocCells on this computer…", dclsFile: "DocCells workbook", xlsxFile: "Excel workbook", workbookFiles: "Workbooks" },
+  "fr-FR": { install: "Installer DocCells sur cet ordinateur…", dclsFile: "Classeur DocCells", xlsxFile: "Classeur Excel", workbookFiles: "Classeurs" },
+  "es-ES": { install: "Instalar DocCells en este ordenador…", dclsFile: "Libro de DocCells", xlsxFile: "Libro de Excel", workbookFiles: "Libros" },
+  hi: { install: "इस कंप्यूटर पर DocCells इंस्टॉल करें…", dclsFile: "DocCells वर्कबुक", xlsxFile: "Excel वर्कबुक", workbookFiles: "वर्कबुक" },
+  ru: { install: "Установить DocCells на этот компьютер…", dclsFile: "Книга DocCells", xlsxFile: "Книга Excel", workbookFiles: "Книги" },
+  pt: { install: "Instalar o DocCells neste computador…", dclsFile: "Livro do DocCells", xlsxFile: "Livro do Excel", workbookFiles: "Livros" },
+  de: { install: "DocCells auf diesem Computer installieren…", dclsFile: "DocCells-Arbeitsmappe", xlsxFile: "Excel-Arbeitsmappe", workbookFiles: "Arbeitsmappen" },
+  el: { install: "Εγκατάσταση του DocCells σε αυτόν τον υπολογιστή…", dclsFile: "Βιβλίο εργασίας DocCells", xlsxFile: "Βιβλίο εργασίας Excel", workbookFiles: "Βιβλία εργασίας" },
+  it: { install: "Installa DocCells su questo computer…", dclsFile: "Cartella di lavoro DocCells", xlsxFile: "Cartella di lavoro Excel", workbookFiles: "Cartelle di lavoro" },
+  nl: { install: "DocCells op deze computer installeren…", dclsFile: "DocCells-werkmap", xlsxFile: "Excel-werkmap", workbookFiles: "Werkmappen" },
 };
 
 const TRANSLATED_MANUAL = {
@@ -590,6 +605,7 @@ export const getStandaloneMenuTexts = (appTexts, lang, currency = "$") => {
         "Protect / Unprotect workbook",
       ),
       manual: TRANSLATED_MANUAL[lang] || TRANSLATED_MANUAL.en,
+      ...(TRANSLATED_FILES[lang] || TRANSLATED_FILES.en),
       about: pick(custom.about, about, FALLBACK_TEXTS.about),
       splashTagline: pick(
         custom.splashTagline,

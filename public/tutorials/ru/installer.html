@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/ru.md: do not edit. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Установка DocCells — Руководство DocCells</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Установка DocCells</h1>
+<p class="lead">В Chrome и Edge, на macOS, Windows или Linux, DocCells устанавливается на компьютер как приложение. Не нужны ни права администратора, ни загрузка программ.</p>
+<h2 id="installer">Установка</h2>
+<ol>
+<li>Откройте DocCells в Chrome или Edge.</li>
+<li>Выберите <strong>Файл › Установить DocCells на этот компьютер…</strong></li>
+<li>Подтвердите кнопкой <strong>Установить</strong>: DocCells сразу откроется в собственном окне.</li>
+</ol>
+<p>Этот пункт появляется, только когда браузер предлагает установку: его нет ни в установленном DocCells, ни в Firefox и Safari. Браузер предлагает её и значком справа в адресной строке.</p>
+<h2 id="avantages">Что это даёт</h2>
+<ul>
+<li>У DocCells своё окно, без адресной строки и вкладок; он запускается из Dock, меню «Пуск» или меню приложений, как обычная программа.</li>
+<li>Он работает без подключения к интернету (<a href="#hors-ligne">Без подключения</a>).</li>
+<li>Двойной щелчок по книге <code>.dcls</code> открывает её в DocCells (<a href="#double-clic">Открытие книги двойным щелчком</a>).</li>
+</ul>
+<h2 id="hors-ligne">Без подключения</h2>
+<p>После первого открытия с подключением DocCells открывается и работает без него: вычисления, открытие и сохранение файлов на компьютере. Подключение нужно только книгам, открытым по ссылке (<a href="partager.html#url">публикация</a>), DocCells внутри другой страницы (DocGeo…) и этому руководству.</p>
+<h2 id="double-clic">Открытие книги двойным щелчком</h2>
+<p>Двойной щелчок по файлу <code>.dcls</code> показывает его в окне DocCells, а <kbd>Ctrl</kbd> <kbd>S</kbd> сохраняет его на месте. У каждого файла своё окно.</p>
+<p>Файл <code>.xlsx</code> тоже открывается в DocCells: щелчок правой кнопкой, <strong>Открыть с помощью</strong>, DocCells. Чтобы так было всегда: на Mac в Finder — <strong>Свойства › Открывать в приложении</strong>, DocCells, затем <strong>Изменить все</strong>; в Windows — <strong>Открыть с помощью › Выбрать другое приложение</strong>, DocCells, <strong>Всегда</strong>.</p>
+<h2 id="icones-mac">Значок файлов .dcls на Mac</h2>
+<p>На Mac значок книги <code>.dcls</code> — значок DocCells на странице, с расширением серым цветом. Чтобы у неё был собственный значок, откройте Терминал (⌘ Пробел, затем наберите «Терминал»), вставьте эту строку и нажмите Return.</p>
+<p>Затем команда перезапускает Finder, чтобы показать новые значки: его открытые окна закрываются.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>Этот значок сохраняется после обновлений браузера. Команда создаёт маленькое приложение DocCells Types, которое только объявляет значок и никогда не открывается. Файлы <code>.xlsx</code> сохраняют значок программы, которая их открывает: macOS не позволяет его заменить.</p>
+<p>Чтобы вернуть исходные значки, вставьте эту строку:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Значок файлов .dcls в Windows</h2>
+<p>В Windows у книги, открываемой в DocCells, пустой значок. Чтобы у неё был собственный значок, откройте PowerShell (меню «Пуск», затем наберите PowerShell), вставьте эту строку и нажмите Enter. Команда ничего не спрашивает и не перезагружает компьютер.</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>Выполните её после установки DocCells и ещё раз, если значки исчезнут после обновления браузера. Файлы <code>.xlsx</code>, которые открывает DocCells, тоже получают значок; те, что открывает другая программа, сохраняют свой. Если файлы <code>.dcls</code> ещё не открываются в DocCells, команда об этом сообщает.</p>
+<p>Чтобы вернуть исходные значки, вставьте эту строку:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Значок файлов .dcls в Linux</h2>
+<p>В Linux у книги <code>.dcls</code> общий значок. Чтобы у неё был собственный значок, откройте терминал, вставьте эту строку и нажмите Enter. Команда ничего не спрашивает и не перезагружает компьютер.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>Выполните её после установки DocCells из Chrome. Закройте и снова откройте файловый менеджер, чтобы увидеть значки.</p>
+<p>Чтобы вернуть исходные значки, вставьте эту строку:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">Обновления</h2>
+<p>DocCells обновляется сам. Новая версия загружается, когда DocCells открывается, и используется со следующего запуска, когда закрыты все его окна. Без подключения DocCells продолжает работать с имеющейся версией.</p>
+<h2 id="desinstaller">Удаление</h2>
+<p>В окне DocCells откройте меню браузера ⋮, затем <strong>Удалить DocCells</strong>. В Windows DocCells удаляется и через <strong>Параметры › Приложения</strong>. Ваши книги не затрагиваются.</p>
+<h2 id="autres-navigateurs">В Firefox и Safari</h2>
+<p>Firefox не устанавливает DocCells: он используется во вкладке. Safari на Mac может поместить его в Dock (<strong>Файл › Добавить в Dock</strong>), в отдельном окне, но без открытия книг двойным щелчком.</p>
+</main>
+</body>
+</html>

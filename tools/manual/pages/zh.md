@@ -5,7 +5,7 @@
 === index | 首页
 # DocCells 用户手册
 
-> DocCells 是在浏览器中使用的多语言电子表格，无需安装，无需账户。它可以打开和保存 Excel 工作簿（.xlsx）。
+> DocCells 是在浏览器中使用的多语言电子表格，无需安装，无需账户。它自己的文件 `.dcls` 非常小；它也可以打开和保存 Excel 工作簿（.xlsx）。
 
 <div class="buttons"><a href="../../index.html?lang=zh-CN">打开 DocCells</a></div>
 
@@ -20,11 +20,12 @@
 | 复制公式 | 拖动选区的蓝色手柄，或 [[Ctrl+D]]（[填充](selection.html#recopier)） |
 | 设置格式 | **%format%** 菜单或按钮（[格式设置](mise-en-forme.html)） |
 | 绘制图表 | 选择数据，{chart}（[图表](graphiques.html)） |
-| 保存 | [[Ctrl+S]]：Excel 文件（[打开与保存](demarrage.html)） |
+| 保存 | [[Ctrl+S]]：`.dcls` 或 Excel 文件（[打开与保存](demarrage.html)） |
 
 ## 目录 {#sommaire}
 
 - [打开与保存](demarrage.html)：文件、最近文件、恢复、Google 表格、语言。
+- [安装 DocCells](installer.html)：安装到计算机、离线使用、双击打开。
 - [界面](interface.html)：菜单、按钮、公式栏、标签、缩放。
 - [输入数据](saisie.html)，[选择、复制、填充](selection.html)。
 - [公式](formules.html)，[列表与复数](listes.html)，[命名区域](noms.html)，[工作表](feuilles.html)。
@@ -51,12 +52,13 @@ DocCells 打开时是一个只有一张工作表的空工作簿。要重新从�
 
 | 方式 | 效果 |
 | --- | --- |
-| {open}、**%file% › %open%**、[[Ctrl+O]] | 选择计算机上的 `.xlsx` 文件 |
+| {open}、**%file% › %open%**、[[Ctrl+O]] | 选择计算机上的 `.dcls` 或 `.xlsx` 文件 |
 | 将文件拖到页面上 | 遮罩提示放置位置；该工作簿替换当前打开的工作簿 |
 | **%file% › %openRecent%** | 最近打开或保存的十个文件（Chrome 和 Edge） |
+| 双击文件 | 如果已[安装](installer.html#double-clic) DocCells |
 | `?url=…` 链接 | 在线工作簿或 Google 表格（[共享](partager.html#url)） |
 
-只读取 Excel `.xlsx` 格式。旧的 `.xls`、`.ods` 和 `.csv` 文件需先转换。从 Excel 文件中保留的内容见[与 Excel 的兼容性](excel.html)。
+DocCells 读取自己的 `.dcls` 文件和 Excel `.xlsx` 工作簿。旧的 `.xls`、`.ods` 和 `.csv` 文件需先转换。从 Excel 文件中保留的内容见[与 Excel 的兼容性](excel.html)。
 
 warn: 打开工作簿会替换当前显示的工作簿：请先保存更改。
 
@@ -71,7 +73,7 @@ warn: 打开工作簿会替换当前显示的工作簿：请先保存更改。
 | 命令 | 效果 |
 | --- | --- |
 | {save}、**%file% › %save%**、[[Ctrl+S]] | 第一次询问文件位置；之后直接替换，不再询问 |
-| **%file% › %saveAs%** | 选择另一个文件 |
+| **%file% › %saveAs%** | 选择另一个文件或另一种格式 |
 
 用 {open}、从最近文件或通过拖放打开的文件会保存回原处；浏览器会请求一次修改权限。
 
@@ -79,7 +81,15 @@ warn: 打开工作簿会替换当前显示的工作簿：请先保存更改。
 
 ### Firefox、Safari
 
-这些浏览器不允许写入文件。**%file% › %export%** 或 [[Ctrl+S]] 以当前工作簿的名称下载工作簿。
+这些浏览器不允许写入文件。**%file% › %save%** 或 [[Ctrl+S]] 以当前工作簿的名称下载工作簿；**%file% › %export%** 下载为 `.xlsx`。
+
+## .dcls 格式 {#dcls}
+
+新工作簿保存为 `.dcls`，即 DocCells 的格式。它保留工作簿的全部内容，包括[列表](listes.html)和[链接](images-liens.html#liens)，而且文件比 `.xlsx` 小得多：填充的公式只写一次，结果在打开时重新计算。
+
+- 从 `.xlsx` 打开的工作簿仍保存为 `.xlsx`。
+- 更改格式：**%file% › %saveAs%**，然后选择文件类型。
+- `.dcls` 只能在 DocCells 中打开。要发给使用 Excel 的人，请保存为 `.xlsx`。
 
 ## 恢复未保存的工作簿 {#recuperer}
 
@@ -87,6 +97,7 @@ warn: 打开工作簿会替换当前显示的工作簿：请先保存更改。
 
 - 保存、导出或打开另一个工作簿会清除该副本。
 - 忽略副本会将其永久删除。
+- DocCells 的每个窗口或标签页都有自己的副本。
 - 仅当 DocCells 占据整个页面时才保留副本，嵌入其他页面时不保留。
 
 ## 语言 {#langue}
@@ -94,6 +105,98 @@ warn: 打开工作簿会替换当前显示的工作簿：请先保存更改。
 DocCells 在其界面的十二种语言中采用浏览器的语言：德语、俄语、法语、荷兰语、葡萄牙语、西班牙语、希腊语、意大利语、印地语、英语、简体中文和繁体中文。其他语言使用英语。地址中的 `?lang=zh-CN` 可指定语言。
 
 语言会改变菜单、函数名、小数分隔符、货币符号和日期显示顺序。保存的文件与语言无关：用法语编写的工作簿在德语界面中打开时，公式显示为德语。
+
+=== installer
+
+# 安装 DocCells
+
+> 在 Chrome 和 Edge 中，无论是 macOS、Windows 还是 Linux，DocCells 都可以像应用程序一样安装到计算机上。既不需要管理员权限，也不需要下载任何软件。
+
+## 安装 {#installer}
+
+1. 在 Chrome 或 Edge 中打开 DocCells。
+2. 选择 **%file% › %install%**
+3. 点击**安装**确认：DocCells 会立即在自己的窗口中打开。
+
+只有当浏览器提供安装时才会出现此菜单项：已安装的 DocCells 中不会出现，Firefox 和 Safari 中也不会出现。浏览器也会通过地址栏右侧的图标提供安装。
+
+## 安装后的好处 {#avantages}
+
+- DocCells 拥有自己的窗口，没有地址栏和标签页，可以像普通软件一样从程序坞、开始菜单或应用程序菜单启动。
+- 无需联网即可使用（[离线使用](#hors-ligne)）。
+- 双击 `.dcls` 工作簿，即可在 DocCells 中打开（[双击打开工作簿](#double-clic)）。
+
+## 离线使用 {#hors-ligne}
+
+首次联网打开之后，DocCells 无需联网即可打开和使用：计算，以及在计算机上打开和保存文件。只有通过链接打开的工作簿（[共享](partager.html#url)）、其他页面中的 DocCells（DocGeo 等）和本手册需要联网。
+
+## 双击打开工作簿 {#double-clic}
+
+双击 `.dcls` 文件，即在 DocCells 窗口中显示；[[Ctrl+S]] 将其保存回原处。每个文件有自己的窗口。
+
+`.xlsx` 文件也可以在 DocCells 中打开：右键点击，**打开方式**，选择 DocCells。要一直如此：在 Mac 的访达中，**显示简介 › 打开方式**，选择 DocCells，再点**全部更改**；在 Windows 中，**打开方式 › 选择其他应用**，DocCells，**始终**。
+
+## Mac 上的 .dcls 图标 {#icones-mac}
+
+在 Mac 上，`.dcls` 工作簿的图标是一页纸上的 DocCells 图标，扩展名以灰色显示。要让它拥有自己的图标，请打开“终端”（按 ⌘ 空格，然后输入“终端”），粘贴下面这行命令并按回车键。
+
+随后该命令会重新启动“访达”以显示新图标：它打开的窗口会关闭。
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh
+```
+
+浏览器更新后，此图标仍会保留。该命令会创建一个小应用 DocCells Types，它只声明图标，从不打开。`.xlsx` 文件保留打开它的软件的图标，macOS 不允许替换。
+
+要恢复原来的图标，请粘贴下面这行命令：
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall
+```
+
+## Windows 上的 .dcls 图标 {#icones-windows}
+
+在 Windows 上，由 DocCells 打开的工作簿显示为空白图标。要让它拥有自己的图标，请打开 PowerShell（在“开始”菜单中输入 PowerShell），粘贴下面这行命令并按回车键。该命令不要求输入任何内容，也不会重新启动计算机。
+
+```
+irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex
+```
+
+请在安装 DocCells 之后运行它；如果浏览器更新后图标消失，请再次运行。由 DocCells 打开的 `.xlsx` 文件也会得到图标；由其他软件打开的保留原有图标。如果 `.dcls` 还不是用 DocCells 打开，命令会提示。
+
+要恢复原来的图标，请粘贴下面这行命令：
+
+```
+& ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall
+```
+
+## Linux 上的 .dcls 图标 {#icones-linux}
+
+在 Linux 上，`.dcls` 工作簿显示为通用图标。要让它拥有自己的图标，请打开终端，粘贴下面这行命令并按回车键。该命令不要求输入任何内容，也不会重新启动计算机。
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh
+```
+
+请在通过 Chrome 安装 DocCells 之后运行它。关闭并重新打开文件管理器即可看到图标。
+
+要恢复原来的图标，请粘贴下面这行命令：
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall
+```
+
+## 更新 {#mises-a-jour}
+
+DocCells 会自动更新。新版本在 DocCells 打开时下载，并在关闭其所有窗口后的下一次启动时生效。离线时，DocCells 继续使用现有版本。
+
+## 卸载 {#desinstaller}
+
+在 DocCells 窗口中，打开浏览器的 ⋮ 菜单，然后选择**卸载 DocCells**。在 Windows 中，也可以通过**设置 › 应用**卸载 DocCells。工作簿不受影响。
+
+## 在 Firefox 和 Safari 中 {#autres-navigateurs}
+
+Firefox 不能安装 DocCells：只能在标签页中使用。Mac 上的 Safari 可以把它添加到程序坞（**文件 › 添加到程序坞**），在独立窗口中打开，但不能通过双击打开工作簿。
 
 === interface
 # 界面
@@ -447,7 +550,7 @@ n:[[1, 2], [3, 4]]
 
 在 [DocGeo](docgeo.html) 中，这样的一列可以画在图形里。
 
-note: 在 Excel 文件中，列表保存为文本，结果为列表的公式的值也是如此（[兼容性](excel.html#listes)）。
+note: [`.dcls`](demarrage.html#dcls) 文件保留列表。在 Excel 文件中，列表保存为文本，结果为列表的公式的值也是如此（[兼容性](excel.html#listes)）。
 
 === noms
 # 命名区域
@@ -917,7 +1020,7 @@ tip: 要用日历填写一列日期：选择该列并设置 **%fDate%** 格式�
 
 **%linkText%** 成为单元格的内容，蓝色带下划线。选中单元格时，其下方出现 **%linkOpen%**。
 
-warn: 链接不保存在 Excel 文件中：只保存其文本。
+warn: 链接不保存在 Excel 文件中：只保存其文本。[`.dcls`](demarrage.html#dcls) 文件保留链接。
 
 === impression
 # 打印
@@ -984,7 +1087,7 @@ note: 这是使用层面的保护，没有密码：用其他电子表格打开�
 
 ## 通过链接打开工作簿 {#url}
 
-`?url=` 后接在线 `.xlsx` 文件的地址，即可在 DocCells 中打开。
+`?url=` 后接在线 `.dcls` 或 `.xlsx` 文件的地址，即可在 DocCells 中打开。
 
 ```
 https://…/doccells/?url=https://example.org/marks.xlsx
@@ -1159,12 +1262,12 @@ DocCells 的自动完成和公式库也列出了一些不计算的函数：它�
 | 双击日期 | [日历](controles.html#calendrier) |
 | 双击标签 | 重命名工作表 |
 | 拖动标签 | 移动工作表 |
-| 放下 `.xlsx` 文件 | 打开 |
+| 放下 `.dcls` 或 `.xlsx` 文件 | 打开 |
 
 === excel
 # 与 Excel 的兼容性
 
-> DocCells 读写 Excel `.xlsx` 格式。以下内容在读写两个方向都会保留。
+> DocCells 读写 Excel `.xlsx` 格式。以下内容在读写两个方向都会保留。要全部保留，请保存为 [`.dcls`](demarrage.html#dcls)。
 
 ## 保留的内容 {#conserve}
 
@@ -1304,7 +1407,7 @@ DocCells 采用浏览器的语言。`?lang=zh-CN` 可指定语言（[语言](dem
 
 ### 链接不见了
 
-链接不保存在 Excel 格式中（[不保留的内容](excel.html#perdu)）。
+链接不保存在 Excel 格式中（[不保留的内容](excel.html#perdu)）。保存为 [`.dcls`](demarrage.html#dcls) 则会保留。
 
 ## 学生 {#eleves}
 

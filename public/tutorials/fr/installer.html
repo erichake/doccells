@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/fr.md: do not edit. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Installer DocCells — Manuel DocCells</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Installer DocCells</h1>
+<p class="lead">Dans Chrome et Edge, sur macOS, Windows ou Linux, DocCells s’installe sur l’ordinateur comme une application. Il ne faut ni droits d’administrateur ni logiciel à télécharger.</p>
+<h2 id="installer">Installer</h2>
+<ol>
+<li>Ouvrir DocCells dans Chrome ou Edge.</li>
+<li>Choisir <strong>Fichier › Installer DocCells sur cet ordinateur…</strong></li>
+<li>Confirmer par <strong>Installer</strong> : DocCells s’ouvre aussitôt dans sa propre fenêtre.</li>
+</ol>
+<p>Cette entrée n’apparaît que lorsque le navigateur propose l’installation : pas dans DocCells déjà installé, ni dans Firefox ou Safari. Le navigateur la propose aussi par une icône à droite de la barre d’adresse.</p>
+<h2 id="avantages">Ce que l’on y gagne</h2>
+<ul>
+<li>DocCells a sa fenêtre, sans barre d’adresse ni onglets, et se lance depuis le Dock, le menu Démarrer ou le menu des applications, comme un logiciel.</li>
+<li>Il fonctionne sans connexion Internet (<a href="#hors-ligne">Sans connexion</a>).</li>
+<li>Un double clic sur un classeur <code>.dcls</code> l’ouvre dans DocCells (<a href="#double-clic">Ouvrir un classeur par un double clic</a>).</li>
+</ul>
+<h2 id="hors-ligne">Sans connexion</h2>
+<p>Après une première ouverture en ligne, DocCells s’ouvre et fonctionne sans connexion : calculer, ouvrir et enregistrer des fichiers sur l’ordinateur. Seuls demandent une connexion les classeurs ouverts par un lien (<a href="partager.html#url">partager</a>), DocCells dans une autre page (DocGeo…) et ce manuel.</p>
+<h2 id="double-clic">Ouvrir un classeur par un double clic</h2>
+<p>Un double clic sur un fichier <code>.dcls</code> l’affiche dans une fenêtre de DocCells, et <kbd>Ctrl</kbd> <kbd>S</kbd> l’enregistre à sa place. Chaque fichier a sa fenêtre.</p>
+<p>Un fichier <code>.xlsx</code> s’ouvre aussi dans DocCells : clic droit, <strong>Ouvrir avec</strong>, DocCells. Pour que ce soit toujours le cas : sur Mac, dans le Finder, <strong>Lire les informations › Ouvrir avec</strong>, DocCells, puis <strong>Tout modifier</strong> ; sous Windows, <strong>Ouvrir avec › Choisir une autre application</strong>, DocCells, <strong>Toujours</strong>.</p>
+<h2 id="icones-mac">Icône des .dcls sur Mac</h2>
+<p>Sur Mac, un classeur <code>.dcls</code> a pour icône celle de DocCells sur une page, avec l’extension en gris. Pour qu’il ait sa propre icône, ouvrir le Terminal (⌘ Espace, puis taper Terminal), coller cette ligne et appuyer sur Entrée.</p>
+<p>La commande relance ensuite le Finder pour afficher la nouvelle icône : ses fenêtres ouvertes se ferment.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>Cette icône reste après les mises à jour du navigateur. La commande crée une petite application, DocCells Types, qui ne fait que déclarer l’icône et ne s’ouvre jamais. Les <code>.xlsx</code> gardent l’icône du logiciel qui les ouvre, que macOS ne laisse pas remplacer.</p>
+<p>Pour revenir à l’icône d’origine, coller cette ligne :</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Icône des .dcls sous Windows</h2>
+<p>Sous Windows, un classeur ouvert par DocCells a une icône blanche. Pour qu’il ait sa propre icône, ouvrir PowerShell (menu Démarrer, puis taper PowerShell), coller cette ligne et appuyer sur Entrée. La commande ne demande rien et ne redémarre pas l’ordinateur.</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>La lancer après avoir installé DocCells, et à nouveau si les icônes disparaissent après une mise à jour du navigateur. Les <code>.xlsx</code> que DocCells ouvre reçoivent aussi une icône ; ceux qu’ouvre un autre logiciel gardent la leur. Si les <code>.dcls</code> ne s’ouvrent pas encore avec DocCells, la commande le signale.</p>
+<p>Pour revenir à l’icône d’origine, coller cette ligne :</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Icône des .dcls sous Linux</h2>
+<p>Sous Linux, un classeur <code>.dcls</code> a une icône générique. Pour qu’il ait sa propre icône, ouvrir un terminal, coller cette ligne et appuyer sur Entrée. La commande ne demande rien et ne redémarre pas l’ordinateur.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>La lancer après avoir installé DocCells depuis Chrome. Fermer puis rouvrir le gestionnaire de fichiers pour voir l’icône.</p>
+<p>Pour revenir à l’icône d’origine, coller cette ligne :</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">Mises à jour</h2>
+<p>DocCells se met à jour tout seul. Une nouvelle version est téléchargée quand DocCells s’ouvre, et sert à partir du lancement suivant, une fois toutes ses fenêtres fermées. Sans connexion, DocCells continue avec la version qu’il a.</p>
+<h2 id="desinstaller">Désinstaller</h2>
+<p>Dans la fenêtre de DocCells, ouvrir le menu ⋮ du navigateur, puis <strong>Désinstaller DocCells</strong>. Sous Windows, DocCells se désinstalle aussi depuis <strong>Paramètres › Applications</strong>. Les classeurs ne sont pas touchés.</p>
+<h2 id="autres-navigateurs">Dans Firefox et Safari</h2>
+<p>Firefox n’installe pas DocCells : on l’utilise dans un onglet. Safari sur Mac peut le mettre dans le Dock (<strong>Fichier › Ajouter au Dock</strong>), dans sa propre fenêtre, mais sans l’ouverture des classeurs par double clic.</p>
+</main>
+</body>
+</html>

@@ -5,7 +5,7 @@
 === index | Accueil
 # Manuel d’utilisation du logiciel DocCells
 
-> DocCells est un tableur multilingue qui s’utilise dans le navigateur, sans installation ni compte. Il ouvre et enregistre les classeurs Excel (.xlsx).
+> DocCells est un tableur multilingue qui s’utilise dans le navigateur, sans installation ni compte. Ses fichiers, `.dcls`, sont très légers ; il ouvre et enregistre aussi les classeurs Excel (.xlsx).
 
 <div class="buttons"><a href="../../index.html?lang=fr">Ouvrir DocCells</a></div>
 
@@ -20,11 +20,12 @@
 | Recopier une formule | tirer la poignée bleue de la sélection, ou [[Ctrl+D]] ([recopier](selection.html#recopier)) |
 | Présenter | menu **%format%**, ou les boutons ([mise en forme](mise-en-forme.html)) |
 | Tracer | sélectionner les données, {chart} ([graphiques](graphiques.html)) |
-| Enregistrer | [[Ctrl+S]] : un fichier Excel ([ouvrir et enregistrer](demarrage.html)) |
+| Enregistrer | [[Ctrl+S]] : un fichier `.dcls`, ou Excel ([ouvrir et enregistrer](demarrage.html)) |
 
 ## Sommaire
 
 - [Ouvrir et enregistrer](demarrage.html) : fichiers, récents, récupération, Google Sheets, langue.
+- [Installer DocCells](installer.html) : sur l’ordinateur, sans connexion, ouverture par double clic.
 - [L’interface](interface.html) : menus, boutons, barre de formule, onglets, zoom.
 - [Saisir des données](saisie.html), [sélectionner, copier, recopier](selection.html).
 - [Les formules](formules.html), [listes et complexes](listes.html), [plages nommées](noms.html), [les feuilles](feuilles.html).
@@ -51,12 +52,13 @@ DocCells s’ouvre sur un classeur vide, d’une feuille. Pour repartir d’un c
 
 | Moyen | Effet |
 | --- | --- |
-| {open}, **%file% › %open%**, [[Ctrl+O]] | choisir un fichier `.xlsx` de l’ordinateur |
+| {open}, **%file% › %open%**, [[Ctrl+O]] | choisir un fichier `.dcls` ou `.xlsx` de l’ordinateur |
 | Glisser le fichier sur la page | un voile indique où le déposer ; le classeur remplace celui qui était ouvert |
 | **%file% › %openRecent%** | les dix derniers fichiers ouverts ou enregistrés (Chrome et Edge) |
+| Double clic sur un fichier | si DocCells est [installé](installer.html#double-clic) |
 | Un lien `?url=…` | un classeur en ligne ou un Google Sheet ([partager](partager.html#url)) |
 
-Le seul format lu est Excel `.xlsx`. Les anciens `.xls`, les `.ods` et les `.csv` sont à convertir d’abord. Ce qui est repris d’un fichier Excel est décrit dans [Compatibilité Excel](excel.html).
+DocCells lit ses propres fichiers, `.dcls`, et les classeurs Excel `.xlsx`. Les anciens `.xls`, les `.ods` et les `.csv` sont à convertir d’abord. Ce qui est repris d’un fichier Excel est décrit dans [Compatibilité Excel](excel.html).
 
 warn: Ouvrir un classeur remplace celui qui est affiché : enregistrer d’abord ses modifications.
 
@@ -71,7 +73,7 @@ Le navigateur peut redemander l’autorisation de lire le fichier. Un fichier d�
 | Commande | Effet |
 | --- | --- |
 | {save}, **%file% › %save%**, [[Ctrl+S]] | la première fois, demande où ranger le fichier ; ensuite, le remplace sans rien demander |
-| **%file% › %saveAs%** | choisir un autre fichier |
+| **%file% › %saveAs%** | choisir un autre fichier, ou un autre format |
 
 Un fichier ouvert par {open}, par la liste des récents ou déposé sur la page est réenregistré à sa place ; le navigateur demande une fois l’autorisation de le modifier.
 
@@ -79,7 +81,15 @@ Le nom du classeur est au bout de la barre de menus. Une pastille rouge signale 
 
 ### Firefox, Safari
 
-Ces navigateurs ne permettent pas d’écrire dans un fichier. **%file% › %export%** ou [[Ctrl+S]] télécharge le classeur, sous le nom du classeur ouvert.
+Ces navigateurs ne permettent pas d’écrire dans un fichier. **%file% › %save%** ou [[Ctrl+S]] télécharge le classeur, sous le nom du classeur ouvert ; **%file% › %export%** le télécharge en `.xlsx`.
+
+## Le format .dcls {#dcls}
+
+Un nouveau classeur s’enregistre en `.dcls`, le format de DocCells. Il garde tout le contenu du classeur, [listes](listes.html) et [liens](images-liens.html#liens) compris, et le fichier est bien plus léger qu’un `.xlsx` : une formule recopiée n’y est écrite qu’une fois, et les résultats sont recalculés à l’ouverture.
+
+- Un classeur ouvert depuis un `.xlsx` continue d’être enregistré en `.xlsx`.
+- Pour changer de format : **%file% › %saveAs%**, puis choisir le type de fichier.
+- Un `.dcls` ne s’ouvre que dans DocCells. Pour l’envoyer à quelqu’un qui utilise Excel, l’enregistrer en `.xlsx`.
 
 ## Récupérer un classeur non enregistré {#recuperer}
 
@@ -87,6 +97,7 @@ Tant qu’il y a des modifications non enregistrées, DocCells en garde une copi
 
 - Enregistrer, exporter ou ouvrir un autre classeur efface cette copie.
 - Ignorer la copie la supprime définitivement.
+- Chaque fenêtre ou onglet de DocCells a sa copie.
 - La copie n’est faite que lorsque DocCells occupe toute la page, pas quand il est intégré à une autre.
 
 ## Langue {#langue}
@@ -94,6 +105,98 @@ Tant qu’il y a des modifications non enregistrées, DocCells en garde une copi
 DocCells prend la langue du navigateur parmi les douze de son interface : allemand, anglais, chinois simplifié et traditionnel, espagnol, français, grec, hindi, italien, néerlandais, portugais, russe. L’anglais est pris pour les autres. `?lang=fr` dans l’adresse impose une langue.
 
 La langue change les menus, les noms de fonctions, le séparateur décimal, le symbole monétaire et l’ordre des dates à l’affichage. Le fichier enregistré n’en dépend pas : un classeur écrit en français s’ouvre en allemand avec ses formules en allemand.
+
+=== installer
+
+# Installer DocCells
+
+> Dans Chrome et Edge, sur macOS, Windows ou Linux, DocCells s’installe sur l’ordinateur comme une application. Il ne faut ni droits d’administrateur ni logiciel à télécharger.
+
+## Installer {#installer}
+
+1. Ouvrir DocCells dans Chrome ou Edge.
+2. Choisir **%file% › %install%**
+3. Confirmer par **Installer** : DocCells s’ouvre aussitôt dans sa propre fenêtre.
+
+Cette entrée n’apparaît que lorsque le navigateur propose l’installation : pas dans DocCells déjà installé, ni dans Firefox ou Safari. Le navigateur la propose aussi par une icône à droite de la barre d’adresse.
+
+## Ce que l’on y gagne {#avantages}
+
+- DocCells a sa fenêtre, sans barre d’adresse ni onglets, et se lance depuis le Dock, le menu Démarrer ou le menu des applications, comme un logiciel.
+- Il fonctionne sans connexion Internet ([Sans connexion](#hors-ligne)).
+- Un double clic sur un classeur `.dcls` l’ouvre dans DocCells ([Ouvrir un classeur par un double clic](#double-clic)).
+
+## Sans connexion {#hors-ligne}
+
+Après une première ouverture en ligne, DocCells s’ouvre et fonctionne sans connexion : calculer, ouvrir et enregistrer des fichiers sur l’ordinateur. Seuls demandent une connexion les classeurs ouverts par un lien ([partager](partager.html#url)), DocCells dans une autre page (DocGeo…) et ce manuel.
+
+## Ouvrir un classeur par un double clic {#double-clic}
+
+Un double clic sur un fichier `.dcls` l’affiche dans une fenêtre de DocCells, et [[Ctrl+S]] l’enregistre à sa place. Chaque fichier a sa fenêtre.
+
+Un fichier `.xlsx` s’ouvre aussi dans DocCells : clic droit, **Ouvrir avec**, DocCells. Pour que ce soit toujours le cas : sur Mac, dans le Finder, **Lire les informations › Ouvrir avec**, DocCells, puis **Tout modifier** ; sous Windows, **Ouvrir avec › Choisir une autre application**, DocCells, **Toujours**.
+
+## Icône des .dcls sur Mac {#icones-mac}
+
+Sur Mac, un classeur `.dcls` a pour icône celle de DocCells sur une page, avec l’extension en gris. Pour qu’il ait sa propre icône, ouvrir le Terminal (⌘ Espace, puis taper Terminal), coller cette ligne et appuyer sur Entrée.
+
+La commande relance ensuite le Finder pour afficher la nouvelle icône : ses fenêtres ouvertes se ferment.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh
+```
+
+Cette icône reste après les mises à jour du navigateur. La commande crée une petite application, DocCells Types, qui ne fait que déclarer l’icône et ne s’ouvre jamais. Les `.xlsx` gardent l’icône du logiciel qui les ouvre, que macOS ne laisse pas remplacer.
+
+Pour revenir à l’icône d’origine, coller cette ligne :
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall
+```
+
+## Icône des .dcls sous Windows {#icones-windows}
+
+Sous Windows, un classeur ouvert par DocCells a une icône blanche. Pour qu’il ait sa propre icône, ouvrir PowerShell (menu Démarrer, puis taper PowerShell), coller cette ligne et appuyer sur Entrée. La commande ne demande rien et ne redémarre pas l’ordinateur.
+
+```
+irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex
+```
+
+La lancer après avoir installé DocCells, et à nouveau si les icônes disparaissent après une mise à jour du navigateur. Les `.xlsx` que DocCells ouvre reçoivent aussi une icône ; ceux qu’ouvre un autre logiciel gardent la leur. Si les `.dcls` ne s’ouvrent pas encore avec DocCells, la commande le signale.
+
+Pour revenir à l’icône d’origine, coller cette ligne :
+
+```
+& ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall
+```
+
+## Icône des .dcls sous Linux {#icones-linux}
+
+Sous Linux, un classeur `.dcls` a une icône générique. Pour qu’il ait sa propre icône, ouvrir un terminal, coller cette ligne et appuyer sur Entrée. La commande ne demande rien et ne redémarre pas l’ordinateur.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh
+```
+
+La lancer après avoir installé DocCells depuis Chrome. Fermer puis rouvrir le gestionnaire de fichiers pour voir l’icône.
+
+Pour revenir à l’icône d’origine, coller cette ligne :
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall
+```
+
+## Mises à jour {#mises-a-jour}
+
+DocCells se met à jour tout seul. Une nouvelle version est téléchargée quand DocCells s’ouvre, et sert à partir du lancement suivant, une fois toutes ses fenêtres fermées. Sans connexion, DocCells continue avec la version qu’il a.
+
+## Désinstaller {#desinstaller}
+
+Dans la fenêtre de DocCells, ouvrir le menu ⋮ du navigateur, puis **Désinstaller DocCells**. Sous Windows, DocCells se désinstalle aussi depuis **Paramètres › Applications**. Les classeurs ne sont pas touchés.
+
+## Dans Firefox et Safari {#autres-navigateurs}
+
+Firefox n’installe pas DocCells : on l’utilise dans un onglet. Safari sur Mac peut le mettre dans le Dock (**Fichier › Ajouter au Dock**), dans sa propre fenêtre, mais sans l’ouverture des classeurs par double clic.
 
 === interface
 # L’interface
@@ -448,7 +551,7 @@ L’orbite de 0 pour *z* ↦ *z*² + *c* : A1 contient *c*, A2 `n:[0, 0]`, A3 la
 
 Dans [DocGeo](docgeo.html), une telle colonne se dessine dans la figure.
 
-note: Dans un fichier Excel, une liste est enregistrée comme un texte, et la valeur d’une formule qui donne une liste aussi ([compatibilité](excel.html#listes)).
+note: Un fichier [`.dcls`](demarrage.html#dcls) garde les listes. Dans un fichier Excel, une liste est enregistrée comme un texte, et la valeur d’une formule qui donne une liste aussi ([compatibilité](excel.html#listes)).
 
 === noms
 # Plages nommées
@@ -918,7 +1021,7 @@ Sélectionner une cellule, clic droit › **%link%**.
 
 Le **%linkText%** devient le contenu de la cellule, bleu et souligné. Quand la cellule est sélectionnée, **%linkOpen%** s’affiche sous elle.
 
-warn: Les liens ne sont pas enregistrés dans le fichier Excel : seul leur texte l’est.
+warn: Les liens ne sont pas enregistrés dans un fichier Excel : seul leur texte l’est. Un fichier [`.dcls`](demarrage.html#dcls) les garde.
 
 === impression
 # Imprimer
@@ -985,7 +1088,7 @@ note: C’est une protection d’usage, sans mot de passe : quelqu’un qui ouvr
 
 ## Un classeur par un lien {#url}
 
-`?url=` suivi de l’adresse d’un fichier `.xlsx` en ligne l’ouvre dans DocCells.
+`?url=` suivi de l’adresse d’un fichier `.dcls` ou `.xlsx` en ligne l’ouvre dans DocCells.
 
 ```
 https://…/doccells/?url=https://exemple.fr/notes.xlsx
@@ -1160,12 +1263,12 @@ La complétion et la bibliothèque de DocCells nomment aussi des fonctions qui n
 | double clic sur une date | [calendrier](controles.html#calendrier) |
 | double clic sur un onglet | renommer la feuille |
 | tirer un onglet | déplacer la feuille |
-| déposer un fichier `.xlsx` | l’ouvrir |
+| déposer un fichier `.dcls` ou `.xlsx` | l’ouvrir |
 
 === excel
 # Compatibilité Excel
 
-> DocCells lit et écrit le format Excel `.xlsx`. Ce qui suit est repris, dans un sens et dans l’autre.
+> DocCells lit et écrit le format Excel `.xlsx`. Ce qui suit est repris, dans un sens et dans l’autre. Pour ne rien perdre, enregistrer en [`.dcls`](demarrage.html#dcls).
 
 ## Ce qui est conservé {#conserve}
 
@@ -1305,7 +1408,7 @@ Le site du fichier refuse peut-être la lecture par d’autres sites. Un Google 
 
 ### Mes liens ont disparu
 
-Ils ne sont pas enregistrés au format Excel ([ce qui ne l’est pas](excel.html#perdu)).
+Ils ne sont pas enregistrés au format Excel ([ce qui ne l’est pas](excel.html#perdu)). Enregistrer le classeur en [`.dcls`](demarrage.html#dcls) les garde.
 
 ## Élèves
 

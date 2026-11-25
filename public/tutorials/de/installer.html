@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Generated from tools/manual/pages/de.md: do not edit. -->
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DocCells installieren — DocCells-Handbuch</title>
+<link rel="icon" type="image/png" href="../../favicon.png" />
+<link rel="stylesheet" href="../manual.css" />
+<script src="../icons.js" defer></script>
+<script src="../langs.js" defer></script>
+<script src="../manual.js" defer></script>
+</head>
+<body>
+<main>
+<h1>DocCells installieren</h1>
+<p class="lead">In Chrome und Edge lässt sich DocCells unter macOS, Windows oder Linux wie eine Anwendung auf dem Computer installieren. Dafür sind weder Administratorrechte noch ein Download nötig.</p>
+<h2 id="installer">Installieren</h2>
+<ol>
+<li>DocCells in Chrome oder Edge öffnen.</li>
+<li><strong>Datei › DocCells auf diesem Computer installieren…</strong> wählen.</li>
+<li>Bestätigen Sie mit <strong>Installieren</strong>: DocCells öffnet sich sofort in einem eigenen Fenster.</li>
+</ol>
+<p>Dieser Eintrag erscheint nur, wenn der Browser die Installation anbietet: nicht im bereits installierten DocCells, nicht in Firefox oder Safari. Der Browser bietet sie auch über ein Symbol rechts in der Adressleiste an.</p>
+<h2 id="avantages">Was man gewinnt</h2>
+<ul>
+<li>DocCells hat ein eigenes Fenster, ohne Adressleiste und Tabs, und startet wie ein Programm aus dem Dock, dem Startmenü oder dem Anwendungsmenü.</li>
+<li>Es funktioniert ohne Internetverbindung (<a href="#hors-ligne">Ohne Verbindung</a>).</li>
+<li>Ein Doppelklick auf eine <code>.dcls</code>-Arbeitsmappe öffnet sie in DocCells (<a href="#double-clic">Eine Arbeitsmappe per Doppelklick öffnen</a>).</li>
+</ul>
+<h2 id="hors-ligne">Ohne Verbindung</h2>
+<p>Nach einem ersten Öffnen online startet und arbeitet DocCells ohne Verbindung: rechnen, Dateien auf dem Computer öffnen und speichern. Nur über einen Link geöffnete Arbeitsmappen (<a href="partager.html#url">teilen</a>), DocCells in einer anderen Seite (DocGeo…) und dieses Handbuch brauchen eine Verbindung.</p>
+<h2 id="double-clic">Eine Arbeitsmappe per Doppelklick öffnen</h2>
+<p>Ein Doppelklick auf eine <code>.dcls</code>-Datei zeigt sie in einem DocCells-Fenster, und <kbd>Strg</kbd> <kbd>S</kbd> speichert sie an ihrem Platz. Jede Datei hat ihr eigenes Fenster.</p>
+<p>Auch eine <code>.xlsx</code>-Datei lässt sich in DocCells öffnen: Rechtsklick, <strong>Öffnen mit</strong>, DocCells. Damit das immer gilt: auf dem Mac im Finder <strong>Informationen › Öffnen mit</strong>, DocCells, dann <strong>Alle ändern</strong>; unter Windows <strong>Öffnen mit › Andere App auswählen</strong>, DocCells, <strong>Immer</strong>.</p>
+<h2 id="icones-mac">Symbol der .dcls-Dateien auf dem Mac</h2>
+<p>Auf dem Mac zeigt eine <code>.dcls</code>-Arbeitsmappe das DocCells-Symbol auf einem Blatt, mit der Endung in Grau. Damit sie ihr eigenes Symbol erhält, das Terminal öffnen (⌘ Leertaste, dann Terminal eingeben), diese Zeile einfügen und die Eingabetaste drücken.</p>
+<p>Der Befehl startet danach den Finder neu, damit er die neuen Symbole zeigt: Seine geöffneten Fenster werden geschlossen.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh</code></pre>
+<p>Dieses Symbol bleibt nach Browser-Aktualisierungen erhalten. Der Befehl erstellt ein kleines Programm, DocCells Types, das nur das Symbol festlegt und nie geöffnet wird. <code>.xlsx</code>-Dateien behalten das Symbol des Programms, das sie öffnet: macOS lässt es nicht ersetzen.</p>
+<p>Um zu den ursprünglichen Symbolen zurückzukehren, fügen Sie diese Zeile ein:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall</code></pre>
+<h2 id="icones-windows">Symbol der .dcls-Dateien unter Windows</h2>
+<p>Unter Windows hat eine von DocCells geöffnete Arbeitsmappe ein leeres Symbol. Damit sie ihr eigenes Symbol erhält, PowerShell öffnen (Startmenü, dann PowerShell eingeben), diese Zeile einfügen und die Eingabetaste drücken. Der Befehl fragt nichts und startet den Computer nicht neu.</p>
+<pre><code>irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex</code></pre>
+<p>Nach der Installation von DocCells ausführen, und erneut, wenn die Symbole nach einer Browser-Aktualisierung verschwinden. Auch <code>.xlsx</code>-Dateien, die DocCells öffnet, erhalten ein Symbol; die eines anderen Programms behalten ihres. Öffnen sich <code>.dcls</code>-Dateien noch nicht mit DocCells, meldet der Befehl es.</p>
+<p>Um zu den ursprünglichen Symbolen zurückzukehren, fügen Sie diese Zeile ein:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall</code></pre>
+<h2 id="icones-linux">Symbol der .dcls-Dateien unter Linux</h2>
+<p>Unter Linux hat eine <code>.dcls</code>-Arbeitsmappe ein allgemeines Symbol. Damit sie ihr eigenes Symbol erhält, ein Terminal öffnen, diese Zeile einfügen und die Eingabetaste drücken. Der Befehl fragt nichts und startet den Computer nicht neu.</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh</code></pre>
+<p>Führen Sie ihn aus, nachdem Sie DocCells über Chrome installiert haben. Schließen Sie die Dateiverwaltung und öffnen Sie sie erneut, um die Symbole zu sehen.</p>
+<p>Um zu den ursprünglichen Symbolen zurückzukehren, fügen Sie diese Zeile ein:</p>
+<pre><code>curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall</code></pre>
+<h2 id="mises-a-jour">Aktualisierungen</h2>
+<p>DocCells aktualisiert sich selbst. Eine neue Version wird beim Öffnen von DocCells geladen und gilt ab dem nächsten Start, wenn alle seine Fenster geschlossen waren. Ohne Verbindung arbeitet DocCells mit seiner vorhandenen Version weiter.</p>
+<h2 id="desinstaller">Deinstallieren</h2>
+<p>Öffnen Sie im DocCells-Fenster das Browsermenü ⋮, dann <strong>DocCells deinstallieren</strong>. Unter Windows lässt sich DocCells auch über <strong>Einstellungen › Apps</strong> deinstallieren. Ihre Arbeitsmappen bleiben unberührt.</p>
+<h2 id="autres-navigateurs">In Firefox und Safari</h2>
+<p>Firefox installiert DocCells nicht: Man verwendet es in einem Tab. Safari auf dem Mac kann es ins Dock legen (<strong>Ablage › Zum Dock hinzufügen</strong>), in einem eigenen Fenster, aber ohne Öffnen der Arbeitsmappen per Doppelklick.</p>
+</main>
+</body>
+</html>

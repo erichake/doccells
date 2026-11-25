@@ -13,6 +13,7 @@ window.DC_LANGS = {
         "pages": [
             "Startseite",
             "Öffnen und Speichern",
+            "DocCells installieren",
             "Die Oberfläche",
             "Daten eingeben",
             "Auswählen, kopieren, ausfüllen",
@@ -70,6 +71,7 @@ window.DC_LANGS = {
         "pages": [
             "Home",
             "Opening and saving",
+            "Installing DocCells",
             "The interface",
             "Entering data",
             "Selecting, copying, filling",
@@ -126,6 +128,7 @@ window.DC_LANGS = {
         "pages": [
             "Inicio",
             "Abrir y guardar",
+            "Instalar DocCells",
             "La interfaz",
             "Introducir datos",
             "Seleccionar, copiar, rellenar",
@@ -182,6 +185,7 @@ window.DC_LANGS = {
         "pages": [
             "Accueil",
             "Ouvrir et enregistrer",
+            "Installer DocCells",
             "L’interface",
             "Saisir des données",
             "Sélectionner, copier, recopier",
@@ -238,6 +242,7 @@ window.DC_LANGS = {
         "pages": [
             "Αρχική",
             "Άνοιγμα και αποθήκευση",
+            "Εγκατάσταση του DocCells",
             "Το περιβάλλον",
             "Εισαγωγή δεδομένων",
             "Επιλογή, αντιγραφή, συμπλήρωση",
@@ -294,6 +299,7 @@ window.DC_LANGS = {
         "pages": [
             "Pagina iniziale",
             "Aprire e salvare",
+            "Installare DocCells",
             "L’interfaccia",
             "Immettere dati",
             "Selezionare, copiare, riempire",
@@ -350,6 +356,7 @@ window.DC_LANGS = {
         "pages": [
             "Startpagina",
             "Openen en opslaan",
+            "DocCells installeren",
             "De interface",
             "Gegevens invoeren",
             "Selecteren, kopiëren, doorvoeren",
@@ -406,6 +413,7 @@ window.DC_LANGS = {
         "pages": [
             "Início",
             "Abrir e guardar",
+            "Instalar o DocCells",
             "A interface",
             "Introduzir dados",
             "Selecionar, copiar, preencher",
@@ -462,6 +470,7 @@ window.DC_LANGS = {
         "pages": [
             "Главная",
             "Открытие и сохранение",
+            "Установка DocCells",
             "Интерфейс",
             "Ввод данных",
             "Выделение, копирование, заполнение",
@@ -518,6 +527,7 @@ window.DC_LANGS = {
         "pages": [
             "मुखपृष्ठ",
             "खोलना और सहेजना",
+            "DocCells इंस्टॉल करना",
             "इंटरफ़ेस",
             "डेटा दर्ज करना",
             "चुनना, कॉपी करना, भरना",
@@ -574,6 +584,7 @@ window.DC_LANGS = {
         "pages": [
             "首页",
             "打开与保存",
+            "安装 DocCells",
             "界面",
             "输入数据",
             "选择、复制、填充",
@@ -630,6 +641,7 @@ window.DC_LANGS = {
         "pages": [
             "首頁",
             "開啟與儲存",
+            "安裝 DocCells",
             "介面",
             "輸入資料",
             "選擇、複製、填滿",

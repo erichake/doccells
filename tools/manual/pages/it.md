@@ -5,7 +5,7 @@
 === index | Pagina iniziale
 # Manuale d’uso di DocCells
 
-> DocCells è un foglio di calcolo multilingue che si usa nel browser, senza installazione né account. Apre e salva le cartelle di lavoro Excel (.xlsx).
+> DocCells è un foglio di calcolo multilingue che si usa nel browser, senza installazione né account. I suoi file, `.dcls`, sono molto leggeri; apre e salva anche le cartelle di lavoro Excel (.xlsx).
 
 <div class="buttons"><a href="../../index.html?lang=it">Apri DocCells</a></div>
 
@@ -20,11 +20,12 @@
 | Copiare una formula | trascinare il quadratino blu della selezione, o [[Ctrl+D]] ([riempire](selection.html#recopier)) |
 | Formattare | menu **%format%**, o i pulsanti ([formattazione](mise-en-forme.html)) |
 | Tracciare un grafico | selezionare i dati, {chart} ([grafici](graphiques.html)) |
-| Salvare | [[Ctrl+S]]: un file Excel ([aprire e salvare](demarrage.html)) |
+| Salvare | [[Ctrl+S]]: un file `.dcls`, o Excel ([aprire e salvare](demarrage.html)) |
 
 ## Indice {#sommaire}
 
 - [Aprire e salvare](demarrage.html): file, recenti, recupero, Google Sheets, lingua.
+- [Installare DocCells](installer.html): sul computer, senza connessione, apertura con un doppio clic.
 - [L’interfaccia](interface.html): menu, pulsanti, barra della formula, schede, zoom.
 - [Immettere dati](saisie.html), [selezionare, copiare, riempire](selection.html).
 - [Le formule](formules.html), [elenchi e complessi](listes.html), [intervalli denominati](noms.html), [i fogli](feuilles.html).
@@ -51,12 +52,13 @@ DocCells si apre con una cartella vuota di un foglio. Per ripartire da una carte
 
 | Modo | Effetto |
 | --- | --- |
-| {open}, **%file% › %open%**, [[Ctrl+O]] | scegliere un file `.xlsx` del computer |
+| {open}, **%file% › %open%**, [[Ctrl+O]] | scegliere un file `.dcls` o `.xlsx` del computer |
 | Trascinare il file sulla pagina | un velo indica dove rilasciarlo; la cartella sostituisce quella aperta |
 | **%file% › %openRecent%** | gli ultimi dieci file aperti o salvati (Chrome e Edge) |
+| Doppio clic su un file | se DocCells è [installato](installer.html#double-clic) |
 | Un link `?url=…` | una cartella in rete o un Google Sheet ([condividere](partager.html#url)) |
 
-L’unico formato letto è Excel `.xlsx`. I vecchi `.xls`, gli `.ods` e i `.csv` vanno prima convertiti. Ciò che si conserva di un file Excel è descritto in [Compatibilità con Excel](excel.html).
+DocCells legge i propri file, `.dcls`, e le cartelle Excel `.xlsx`. I vecchi `.xls`, gli `.ods` e i `.csv` vanno prima convertiti. Ciò che si conserva di un file Excel è descritto in [Compatibilità con Excel](excel.html).
 
 warn: Aprire una cartella sostituisce quella mostrata: salvare prima le modifiche.
 
@@ -71,7 +73,7 @@ Il browser può chiedere di nuovo il permesso di leggere il file. Un file sposta
 | Comando | Effetto |
 | --- | --- |
 | {save}, **%file% › %save%**, [[Ctrl+S]] | la prima volta chiede dove mettere il file; poi lo sostituisce senza chiedere |
-| **%file% › %saveAs%** | scegliere un altro file |
+| **%file% › %saveAs%** | scegliere un altro file, o un altro formato |
 
 Un file aperto con {open}, dai recenti o rilasciato sulla pagina viene salvato al suo posto; il browser chiede una volta il permesso di modificarlo.
 
@@ -79,7 +81,15 @@ Il nome della cartella è in fondo alla barra dei menu. Un punto rosso indica mo
 
 ### Firefox, Safari
 
-Questi browser non permettono di scrivere in un file. **%file% › %export%** o [[Ctrl+S]] scarica la cartella, con il nome di quella aperta.
+Questi browser non permettono di scrivere in un file. **%file% › %save%** o [[Ctrl+S]] scarica la cartella, con il nome di quella aperta; **%file% › %export%** la scarica in `.xlsx`.
+
+## Il formato .dcls {#dcls}
+
+Una nuova cartella si salva in `.dcls`, il formato di DocCells. Conserva tutto il contenuto della cartella, compresi [elenchi](listes.html) e [link](images-liens.html#liens), e il file è molto più leggero di un `.xlsx`: una formula ricopiata vi è scritta una sola volta, e i risultati sono ricalcolati all’apertura.
+
+- Una cartella aperta da un `.xlsx` continua a essere salvata in `.xlsx`.
+- Per cambiare formato: **%file% › %saveAs%**, poi scegliere il tipo di file.
+- Un `.dcls` si apre solo in DocCells. Per inviarlo a chi usa Excel, salvarlo in `.xlsx`.
 
 ## Recuperare una cartella non salvata {#recuperer}
 
@@ -87,6 +97,7 @@ Finché ci sono modifiche non salvate, DocCells ne tiene una copia nel browser, 
 
 - Salvare, esportare o aprire un’altra cartella cancella questa copia.
 - Ignorare la copia la elimina definitivamente.
+- Ogni finestra o scheda di DocCells ha la sua copia.
 - La copia si fa solo quando DocCells occupa tutta la pagina, non quando è incorporato in un’altra.
 
 ## Lingua {#langue}
@@ -94,6 +105,98 @@ Finché ci sono modifiche non salvate, DocCells ne tiene una copia nel browser, 
 DocCells prende la lingua del browser tra le dodici della sua interfaccia: cinese semplificato e tradizionale, francese, greco, hindi, inglese, italiano, olandese, portoghese, russo, spagnolo, tedesco. Per le altre vale l’inglese. `?lang=it` nell’indirizzo impone una lingua.
 
 La lingua cambia i menu, i nomi delle funzioni, il separatore decimale, il simbolo di valuta e l’ordine delle date mostrate. Il file salvato non ne dipende: una cartella scritta in francese si apre in tedesco con le formule in tedesco.
+
+=== installer
+
+# Installare DocCells
+
+> In Chrome ed Edge, su macOS, Windows o Linux, DocCells si installa sul computer come un’applicazione. Non servono diritti di amministratore né programmi da scaricare.
+
+## Installare {#installer}
+
+1. Aprire DocCells in Chrome o Edge.
+2. Scegliere **%file% › %install%**
+3. Conferma con **Installa**: DocCells si apre subito nella sua finestra.
+
+Questa voce compare solo quando il browser propone l’installazione: non in DocCells già installato, né in Firefox o Safari. Il browser la propone anche con un’icona a destra della barra degli indirizzi.
+
+## Che cosa si guadagna {#avantages}
+
+- DocCells ha la sua finestra, senza barra degli indirizzi né schede, e si avvia dal Dock, dal menu Start o dal menu delle applicazioni, come un programma.
+- Funziona senza connessione a Internet ([Senza connessione](#hors-ligne)).
+- Un doppio clic su una cartella di lavoro `.dcls` la apre in DocCells ([Aprire una cartella con un doppio clic](#double-clic)).
+
+## Senza connessione {#hors-ligne}
+
+Dopo una prima apertura online, DocCells si apre e funziona senza connessione: calcolare, aprire e salvare file sul computer. Richiedono una connessione solo le cartelle aperte da un link ([condividere](partager.html#url)), DocCells dentro un’altra pagina (DocGeo…) e questo manuale.
+
+## Aprire una cartella con un doppio clic {#double-clic}
+
+Un doppio clic su un file `.dcls` lo mostra in una finestra di DocCells, e [[Ctrl+S]] lo salva al suo posto. Ogni file ha la sua finestra.
+
+Anche un file `.xlsx` si apre in DocCells: clic destro, **Apri con**, DocCells. Perché sia sempre così: su Mac, nel Finder, **Ottieni informazioni › Apri con**, DocCells, poi **Modifica tutto**; su Windows, **Apri con › Scegli un’altra app**, DocCells, **Sempre**.
+
+## Icona dei .dcls su Mac {#icones-mac}
+
+Su Mac, una cartella `.dcls` ha come icona quella di DocCells su una pagina, con l’estensione in grigio. Perché abbia la propria icona, aprire il Terminale (⌘ Spazio, poi digitare Terminale), incollare questa riga e premere Invio.
+
+Il comando riavvia poi il Finder per mostrare le nuove icone: le sue finestre aperte si chiudono.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh
+```
+
+Questa icona resta dopo gli aggiornamenti del browser. Il comando crea una piccola applicazione, DocCells Types, che dichiara soltanto l’icona e non si apre mai. I `.xlsx` mantengono l’icona del programma che li apre, che macOS non permette di sostituire.
+
+Per tornare alle icone originali, incolla questa riga:
+
+```
+curl -fsSL https://doctools.org/apps/doccells/macos-icons.sh | sh -s uninstall
+```
+
+## Icona dei .dcls su Windows {#icones-windows}
+
+Su Windows, una cartella aperta da DocCells ha un’icona bianca. Perché abbia la propria icona, aprire PowerShell (menu Start, poi digitare PowerShell), incollare questa riga e premere Invio. Il comando non chiede nulla e non riavvia il computer.
+
+```
+irm https://doctools.org/apps/doccells/windows-icons.ps1 | iex
+```
+
+Eseguirlo dopo aver installato DocCells, e di nuovo se le icone scompaiono dopo un aggiornamento del browser. Anche i `.xlsx` aperti da DocCells ricevono un’icona; quelli aperti da un altro programma mantengono la loro. Se i `.dcls` non si aprono ancora con DocCells, il comando lo segnala.
+
+Per tornare alle icone originali, incolla questa riga:
+
+```
+& ([scriptblock]::Create((irm https://doctools.org/apps/doccells/windows-icons.ps1))) uninstall
+```
+
+## Icona dei .dcls su Linux {#icones-linux}
+
+Su Linux, una cartella `.dcls` ha un’icona generica. Perché abbia la propria icona, aprire un terminale, incollare questa riga e premere Invio. Il comando non chiede nulla e non riavvia il computer.
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh
+```
+
+Eseguilo dopo aver installato DocCells da Chrome. Chiudi e riapri il gestore di file per vedere le icone.
+
+Per tornare alle icone originali, incolla questa riga:
+
+```
+curl -fsSL https://doctools.org/apps/doccells/linux-icons.sh | sh -s uninstall
+```
+
+## Aggiornamenti {#mises-a-jour}
+
+DocCells si aggiorna da solo. Una nuova versione viene scaricata quando DocCells si apre e viene usata dall’avvio successivo, una volta chiuse tutte le sue finestre. Senza connessione, DocCells continua con la versione che ha.
+
+## Disinstallare {#desinstaller}
+
+Nella finestra di DocCells, apri il menu ⋮ del browser, poi **Disinstalla DocCells**. Su Windows, DocCells si disinstalla anche da **Impostazioni › App**. Le cartelle di lavoro non vengono toccate.
+
+## In Firefox e Safari {#autres-navigateurs}
+
+Firefox non installa DocCells: lo si usa in una scheda. Safari su Mac può metterlo nel Dock (**File › Aggiungi al Dock**), nella sua finestra, ma senza aprire le cartelle con un doppio clic.
 
 === interface
 # L’interfaccia
@@ -448,7 +551,7 @@ L’orbita di 0 per *z* ↦ *z*² + *c*: A1 contiene *c*, A2 `n:[0, 0]`, A3 la f
 
 In [DocGeo](docgeo.html), una colonna così si disegna nella figura.
 
-note: In un file Excel, un elenco è salvato come testo, e così il valore di una formula che dà un elenco ([compatibilità](excel.html#listes)).
+note: Un file [`.dcls`](demarrage.html#dcls) conserva gli elenchi. In un file Excel, un elenco è salvato come testo, e così il valore di una formula che dà un elenco ([compatibilità](excel.html#listes)).
 
 === noms
 # Intervalli denominati
@@ -918,7 +1021,7 @@ Selezionare una cella, clic destro › **%link%**.
 
 **%linkText%** diventa il contenuto della cella, blu e sottolineato. Quando la cella è selezionata, **%linkOpen%** appare sotto di essa.
 
-warn: I link non sono salvati nel file Excel: lo è solo il loro testo.
+warn: I link non sono salvati in un file Excel: lo è solo il loro testo. Un file [`.dcls`](demarrage.html#dcls) li conserva.
 
 === impression
 # Stampare
@@ -985,7 +1088,7 @@ note: È una protezione d’uso, senza password: chi apre il file in un altro fo
 
 ## Una cartella tramite un link {#url}
 
-`?url=` seguito dall’indirizzo di un file `.xlsx` in rete lo apre in DocCells.
+`?url=` seguito dall’indirizzo di un file `.dcls` o `.xlsx` in rete lo apre in DocCells.
 
 ```
 https://…/doccells/?url=https://esempio.org/voti.xlsx
@@ -1160,12 +1263,12 @@ Il completamento e la libreria di DocCells nominano anche funzioni che non sono 
 | doppio clic su una data | [calendario](controles.html#calendrier) |
 | doppio clic su una scheda | rinominare il foglio |
 | trascinare una scheda | spostare il foglio |
-| rilasciare un file `.xlsx` | aprirlo |
+| rilasciare un file `.dcls` o `.xlsx` | aprirlo |
 
 === excel
 # Compatibilità con Excel
 
-> DocCells legge e scrive il formato Excel `.xlsx`. Quanto segue si conserva, nei due sensi.
+> DocCells legge e scrive il formato Excel `.xlsx`. Quanto segue si conserva, nei due sensi. Per non perdere nulla, salvare in [`.dcls`](demarrage.html#dcls).
 
 ## Che cosa si conserva {#conserve}
 
@@ -1305,7 +1408,7 @@ Il sito del file forse rifiuta la lettura da altri siti. Un Google Sheet deve es
 
 ### I miei link sono scomparsi
 
-Non sono salvati nel formato Excel ([che cosa non si conserva](excel.html#perdu)).
+Non sono salvati nel formato Excel ([che cosa non si conserva](excel.html#perdu)). Salvare la cartella in [`.dcls`](demarrage.html#dcls) li conserva.
 
 ## Studenti {#eleves}
 
