@@ -131,6 +131,11 @@ import {
 } from "./features/embed/chromeMount.js";
 import { watchDialogs } from "./features/embed/dialogWatch.js";
 import { startCellPicker } from "./features/embed/cellPicker.js";
+import {
+  isTextCell,
+  NUMERIC_TEXT_PATTERN,
+  storedCellValue,
+} from "./features/workbook/cellText.js";
 import { startHostNameInsertion } from "./features/embed/hostNameInsertion.js";
 import {
   AUTOSAVE_DEBOUNCE_MS,
@@ -357,18 +362,7 @@ const normalizeSheetCelldata = (sheet, cached) => {
     row.forEach((cell, c) => {
       if (!cell) return;
       if (cell.f) hasFormula = true;
-      const parsedValue =
-        cell.v === null
-          ? null
-          : typeof cell.v === "number"
-            ? Number.isFinite(cell.v)
-              ? cell.v
-              : undefined
-            : typeof cell.v === "string" && cell.v.trim() === ""
-              ? cell.v
-              : typeof cell.v === "string" && !Number.isNaN(Number(cell.v))
-                ? parseFloat(cell.v)
-                : cell.v;
+      const parsedValue = storedCellValue(cell);
       const formulaValue = cell.f
         ? (calculateSimpleWorkdayFormula(cell.f, resolveCellValue) ??
           toExcelFormulaValue(parsedValue))
@@ -1434,7 +1428,6 @@ const App = () => {
         name: "setCellFormatByRange",
         args: ["ct", { fa: format, t: "n" }, customNumberFormatSelection],
       }];
-      const numericTextPattern = /^-?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?$/;
 
       customNumberFormatSelection.forEach((range) => {
         for (let row = range.row[0]; row <= range.row[1]; row += 1) {
@@ -1444,7 +1437,7 @@ const App = () => {
             const numericValue =
               typeof value === "number"
                 ? value
-                : cell?.ct?.t !== "s" && numericTextPattern.test(String(value ?? "").trim())
+                : !isTextCell(cell) && NUMERIC_TEXT_PATTERN.test(String(value ?? "").trim())
                   ? Number(value)
                   : null;
             if (numericValue == null || !Number.isFinite(numericValue)) continue;

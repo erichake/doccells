@@ -730,7 +730,12 @@ export class FortuneSheetCelldata extends FortuneSheetCelldataBase {
           value === "1" || value.toString().toLowerCase() === "true";
         cellValue.v = booleanValue;
         cellValue.m = booleanValue ? "TRUE" : "FALSE";
-      } else if (t == ST_CellType["InlineString"] && v != null) {
+      } else if (
+        (t == ST_CellType["InlineString"] ||
+          (t == ST_CellType["String"] && f == null)) &&
+        v != null
+      ) {
+        // Texte : aucun format de nombre ne s'applique à son affichage.
         value = escapeCharacter(value);
         cellValue.v = value;
       } else {
@@ -741,6 +746,21 @@ export class FortuneSheetCelldata extends FortuneSheetCelldataBase {
           cellValue.m = displayValue;
         }
       }
+    }
+    // Une cellule texte sans numFmt n'a reçu aucun type : sans lui, « 0607 »
+    // serait pris plus tard pour un nombre et perdrait son zéro de tête.
+    if (
+      f == null &&
+      cellValue.ct == null &&
+      typeof cellValue.v === "string" &&
+      (t == ST_CellType["SharedString"] ||
+        t == ST_CellType["InlineString"] ||
+        t == ST_CellType["String"])
+    ) {
+      let cellFormat = new FortuneSheetCellFormat();
+      cellFormat.fa = "General";
+      cellFormat.t = "s";
+      cellValue.ct = cellFormat;
     }
     if (quotePrefix != null) {
       cellValue.qp = parseInt(quotePrefix);
